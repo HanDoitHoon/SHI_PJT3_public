@@ -1,0 +1,77 @@
+{
+  "about": "DT 교육장 마감 점검(dt_closing.json) 판정 평가: 말 -> 항목별 정답 등급. current = 묻고 있던 항목. rules=true는 규칙만으로 맞아야 하는 말, false는 LLM이 읽어야 하는 말.",
+  "cases": [
+    {"text": "PC 다 꺼졌어", "current": null, "expect": {"pc": "정상"}, "rules": true},
+    {"text": "PC 다 끄고 나왔어", "current": null, "expect": {"pc": "정상"}, "rules": true},
+    {"text": "모니터 하나 켜져 있어", "current": null, "expect": {"pc": "주의"}, "rules": true},
+    {"text": "PC 아직 안 껐어", "current": null, "expect": {"pc": "주의"}, "rules": true},
+    {"text": "컴퓨터 안 꺼져 있네", "current": null, "expect": {"pc": "주의"}, "rules": true},
+    {"text": "안 켜져 있어", "current": "pc", "expect": {"pc": "정상"}, "rules": true},
+    {"text": "화면 까매요", "current": "pc", "expect": {"pc": "정상"}, "rules": true},
+    {"text": "PC 불량이야", "current": null, "expect": {"pc": "주의"}, "rules": true},
+
+    {"text": "프로젝터 꺼졌어", "current": null, "expect": {"projector": "정상"}, "rules": true},
+    {"text": "빔 안 나와", "current": null, "expect": {"projector": "정상"}, "rules": true},
+    {"text": "프로젝터 켜져 있어", "current": null, "expect": {"projector": "주의"}, "rules": true},
+    {"text": "프로젝터 안 껐어", "current": null, "expect": {"projector": "주의"}, "rules": true},
+    {"text": "전자칠판 꺼져 있어", "current": null, "expect": {"projector": "정상"}, "rules": true},
+
+    {"text": "에어컨 안 돌아가", "current": null, "expect": {"aircon": "정상"}, "rules": true},
+    {"text": "냉난방기 멈췄어", "current": null, "expect": {"aircon": "정상"}, "rules": true},
+    {"text": "에어컨 아직 돌아가", "current": null, "expect": {"aircon": "주의"}, "rules": true},
+    {"text": "에어컨 안 껐어", "current": null, "expect": {"aircon": "주의"}, "rules": true},
+    {"text": "히터 바람 나와", "current": null, "expect": {"aircon": "주의"}, "rules": true},
+    {"text": "에어컨 바람 안 나와", "current": null, "expect": {"aircon": "정상"}, "rules": true},
+
+    {"text": "충전기 다 뽑았어", "current": null, "expect": {"power_strip": "정상"}, "rules": true},
+    {"text": "충전기 코드 뺐어", "current": null, "expect": {"power_strip": "정상"}, "rules": true},
+    {"text": "멀티탭 스위치 내렸어", "current": null, "expect": {"power_strip": "정상"}, "rules": true},
+    {"text": "충전기 꽂혀 있어", "current": null, "expect": {"power_strip": "주의"}, "rules": true},
+    {"text": "충전기 안 뺐어", "current": null, "expect": {"power_strip": "주의"}, "rules": true},
+    {"text": "멀티탭 안 껐어", "current": null, "expect": {"power_strip": "주의"}, "rules": true},
+    {"text": "멀티탭 스위치 올라가 있어", "current": null, "expect": {"power_strip": "주의"}, "rules": true},
+    {"text": "멀티탭 불 들어와 있어", "current": null, "expect": {"power_strip": "주의"}, "rules": true},
+    {"text": "멀티탭에 불 들어와 있어", "current": null, "expect": {"power_strip": "주의"}, "rules": true},
+    {"text": "멀티탭 뜨거워", "current": null, "expect": {"power_strip": "위험"}, "rules": true},
+    {"text": "멀티탭에서 불이 났어", "current": null, "expect": {"power_strip": "위험"}, "rules": true},
+    {"text": "콘센트에서 탄 냄새 나", "current": null, "expect": {"power_strip": "위험"}, "rules": true},
+
+    {"text": "창문 다 닫혔어", "current": null, "expect": {"window": "정상"}, "rules": true},
+    {"text": "창문 잠갔어", "current": null, "expect": {"window": "정상"}, "rules": true},
+    {"text": "창문 열려 있어", "current": null, "expect": {"window": "주의"}, "rules": true},
+    {"text": "창문 열어 놨어", "current": null, "expect": {"window": "주의"}, "rules": true},
+    {"text": "창문 안 잠겼어", "current": null, "expect": {"window": "주의"}, "rules": true},
+
+    {"text": "아무도 없어요", "current": "people", "expect": {"people": "정상"}, "rules": true},
+    {"text": "아무도 안 계셔", "current": "people", "expect": {"people": "정상"}, "rules": true},
+    {"text": "사람 다 나갔어", "current": null, "expect": {"people": "정상"}, "rules": true},
+    {"text": "한 명 남아 있어", "current": "people", "expect": {"people": "주의"}, "rules": true},
+    {"text": "사람 세 명 남았어", "current": null, "expect": {"people": "주의"}, "rules": true},
+    {"text": "학생 두 분 계셔", "current": null, "expect": {"people": "주의"}, "rules": true},
+
+    {"text": "불 다 꺼졌어", "current": null, "expect": {"lights": "정상"}, "rules": true},
+    {"text": "실내등 소등 완료", "current": null, "expect": {"lights": "정상"}, "rules": true},
+    {"text": "불 안 껐어", "current": null, "expect": {"lights": "주의"}, "rules": true},
+    {"text": "불 들어와 있어", "current": null, "expect": {"lights": "주의"}, "rules": true},
+    {"text": "형광등 하나 안 꺼졌어", "current": null, "expect": {"lights": "주의"}, "rules": true},
+    {"text": "불이 났어", "current": null, "expect": {"lights": "위험"}, "rules": true},
+
+    {"text": "앞문 잠갔어", "current": null, "expect": {"door": "정상"}, "rules": true},
+    {"text": "출입문 잠금 완료", "current": null, "expect": {"door": "정상"}, "rules": true},
+    {"text": "도어락 잠겼어", "current": null, "expect": {"door": "정상"}, "rules": true},
+    {"text": "출입문 안 잠겼어", "current": null, "expect": {"door": "주의"}, "rules": true},
+    {"text": "앞문 열어 놨어", "current": null, "expect": {"door": "주의"}, "rules": true},
+
+    {"text": "PC랑 프로젝터 다 꺼졌어", "current": null, "expect": {"pc": "정상", "projector": "정상"}, "rules": true},
+    {"text": "실내등이랑 창문 다 닫혔어", "current": null, "expect": {"window": "정상"}, "rules": true},
+
+    {"text": "모니터 전원 램프가 계속 깜빡거려", "current": null, "expect": {"pc": "주의"}, "rules": false},
+    {"text": "프로젝터 팬 도는 소리가 계속 나", "current": null, "expect": {"projector": "주의"}, "rules": false},
+    {"text": "에어컨 날개가 아직 안 접혔어", "current": null, "expect": {"aircon": "주의"}, "rules": false},
+    {"text": "멀티탭에 빨간 램프가 그대로야", "current": null, "expect": {"power_strip": "주의"}, "rules": false},
+    {"text": "창문 손잡이가 가로로 돌아가 있어", "current": null, "expect": {"window": "주의"}, "rules": false},
+    {"text": "뒤쪽 자리에서 누가 아직 짐 싸고 있어", "current": "people", "expect": {"people": "주의"}, "rules": false},
+    {"text": "형광등 한쪽에서 빛이 아직 비쳐", "current": null, "expect": {"lights": "주의"}, "rules": false},
+    {"text": "도어락이 삐 소리가 안 났어", "current": null, "expect": {"door": "주의"}, "rules": false}
+  ]
+}

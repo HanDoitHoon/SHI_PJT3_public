@@ -1,0 +1,89 @@
+#!/bin/sh
+# HoloClassroom commit check (CONTRIBUTING.md 3장, 2장 ⛔ 규칙). Turned on by Tools/setup_git.ps1.
+# Blocks: non-redistributable font, signing key, generated folders, DBs, >50MB files,
+# secrets in added lines, Unity assets without their .meta, Unity version changes.
+
+fail=0
+bad() { printf '  \033[31m✗\033[0m %s\n' "$1"; fail=1; }
+
+added=$(git diff --cached --name-only --diff-filter=A)
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+
+# ---- files that must never be committed
+printf '%s\n' "$staged" | while IFS= read -r f; do
+    [ -z "$f" ] && continue
+    case "$f" in
+        Assets/Classroom/Fonts/MalgunGothic*) echo "font|$f" ;;
+        *.pfx|*.pfx.meta)                     echo "key|$f" ;;
+        Library/*|Temp/*|Logs/*|UserSettings/*|obj/*) echo "gen|$f" ;;
+        Server/.venv/*|Server/data/*|*.db|*.sqlite) echo "db|$f" ;;
+    esac
+done > "${TMPDIR:-/tmp}/hc_bad.$$"
+while IFS='|' read -r kind f; do
+    case "$kind" in
+        font) bad "$f: 맑은 고딕은 재배포 불가 (각 PC에서 메뉴로 생성)" ;;
+        key)  bad "$f: 서명 인증서(개인 키) — 각자 Player Settings에서 생성" ;;
+        gen)  bad "$f: Unity가 만드는 폴더" ;;
+        db)   bad "$f: 가상환경/DB는 PC마다 다름" ;;
+    esac
+done < "${TMPDIR:-/tmp}/hc_bad.$$"
+rm -f "${TMPDIR:-/tmp}/hc_bad.$$"
+
+# ---- size
+printf '%s\n' "$staged" | while IFS= read -r f; do
+    [ -f "$f" ] || continue
+    size=$(wc -c < "$f" | tr -d ' ')
+    [ "$size" -gt 52428800 ] && echo "$f ($((size / 1048576)) MB)"
+done > "${TMPDIR:-/tmp}/hc_big.$$"
+while IFS= read -r line; do bad "$line: 50MB 초과 — 링크로 공유하거나 팀과 LFS 상의"; done < "${TMPDIR:-/tmp}/hc_big.$$"
+rm -f "${TMPDIR:-/tmp}/hc_big.$$"
+
+# ---- secrets in what is being added
+secrets=$(git diff --cached -U0 --diff-filter=ACMR -- . ':(exclude).githooks/*' ':(exclude)CONTRIBUTING.md' \
+    | grep '^+' | grep -v '^+++' \
+    | grep -nEi -- '-----BEGIN [A-Z ]*PRIVATE KEY|HC_DP_PASS *[=:] *["'"'"']?[^$%"'"'"' ][^ ]*|(password|passwd|api[_-]?key|secret|token) *[=:] *["'"'"'][^"'"'"']{6,}')
+[ -n "$secrets" ] && bad "비밀번호/키처럼 보이는 줄이 있음 — 환경변수로 빼기:
+$(printf '%s\n' "$secrets" | cut -c1-120 | sed 's/^/      /')"
+
+# ---- Unity: asset and .meta travel together
+printf '%s\n' "$added" | while IFS= read -r f; do
+    case "$f" in Assets/*) ;; *) continue ;; esac
+    case "$f" in
+        *.meta)
+            asset="${f%.meta}"
+            [ -e "$asset" ] || echo "orphan|$f" ;;
+        *)
+            git ls-files --error-unmatch "$f.meta" >/dev/null 2>&1 \
+                || git diff --cached --name-only -- "$f.meta" | grep -q . \
+                || echo "nometa|$f" ;;
+    esac
+done > "${TMPDIR:-/tmp}/hc_meta.$$"
+while IFS='|' read -r kind f; do
+    case "$kind" in
+        nometa) bad "$f: .meta 없이 추가됨 — Unity가 만든 $f.meta 도 git add" ;;
+        orphan) bad "$f: 짝 에셋이 없는 .meta" ;;
+    esac
+done < "${TMPDIR:-/tmp}/hc_meta.$$"
+rm -f "${TMPDIR:-/tmp}/hc_meta.$$"
+
+git diff --cached --name-only --diff-filter=D | while IFS= read -r f; do
+    case "$f" in Assets/*.meta|"") continue ;; Assets/*) ;; *) continue ;; esac
+    if git ls-files --error-unmatch "$f.meta" >/dev/null 2>&1 \
+       && ! git diff --cached --name-only --diff-filter=D -- "$f.meta" | grep -q .; then
+        echo "$f"
+    fi
+done > "${TMPDIR:-/tmp}/hc_del.$$"
+while IFS= read -r f; do bad "$f 를 지웠는데 $f.meta 는 남아 있음 (Unity 안에서 지우기)"; done < "${TMPDIR:-/tmp}/hc_del.$$"
+rm -f "${TMPDIR:-/tmp}/hc_del.$$"
+
+# ---- Unity version
+if git diff --cached --name-only | grep -qx 'ProjectSettings/ProjectVersion.txt'; then
+    bad "ProjectSettings/ProjectVersion.txt: Unity 버전 변경은 팀 합의 후에만 (2022.3.62f3)"
+fi
+
+if [ "$fail" -ne 0 ]; then
+    printf '\n커밋을 막았어요. 고친 뒤 다시 커밋하세요. 규칙: CONTRIBUTING.md\n'
+    printf '빼려면: git restore --staged <파일>\n'
+    exit 1
+fi
+exit 0

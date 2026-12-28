@@ -1,0 +1,14 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/Glasses.unity
+    guid: 14effc88cbaf8344aa908c9a93067601
+  m_configObjects:
+    com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: d7dc2ced0dc2642469518a5632d6226a, type: 2}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 133232acfd5cd394eb56c825e3af1334, type: 2}
+    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 1d71d9f58a0190d48a98ed4d7e163523, type: 2}

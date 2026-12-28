@@ -1,0 +1,57 @@
+{
+    "room": "DESK",
+    "layout": {
+        "path": "straight",
+        "note": "Desk test, seated in the middle of a row: slot 001 is your own monitor (the anchor), 002 the monitor to your right, 003 the one to your left. Coordinates are local to the twin root dragged onto your monitor; the side slots are fine-tuned by hand and sent back as a layout."
+    },
+    "objects": [
+        {
+            "id": "DESK-PC-001",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.55,
+                "y": 0.35,
+                "z": 0.06
+            }
+        },
+        {
+            "id": "DESK-PC-002",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 0.6,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.55,
+                "y": 0.35,
+                "z": 0.06
+            }
+        },
+        {
+            "id": "DESK-PC-003",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -0.6,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.55,
+                "y": 0.35,
+                "z": 0.06
+            }
+        }
+    ]
+}

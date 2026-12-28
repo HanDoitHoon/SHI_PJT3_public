@@ -1,0 +1,1486 @@
+{
+    "room": "301",
+    "layout": {
+        "path": "aisle",
+        "aisles": [
+            0.245
+        ],
+        "seatOffsetZ": -0.85,
+        "size": {
+            "x": 8.035,
+            "y": 2.6,
+            "z": 10.585
+        },
+        "estimates": 49
+    },
+    "refs": [
+        {
+            "id": "A",
+            "name": "앞문 문틀의 칠판 쪽 모서리",
+            "position": {
+                "x": -4.018,
+                "y": 1.0,
+                "z": -2.6
+            }
+        },
+        {
+            "id": "B",
+            "name": "교실 맨 뒤 오른쪽 구석 (창문 벽과 오른쪽 벽이 만나는 모서리)",
+            "position": {
+                "x": 4.018,
+                "y": 1.0,
+                "z": -10.585
+            }
+        },
+        {
+            "id": "C",
+            "name": "교실 맨 뒤 왼쪽 구석 (창문 벽과 초록 벽이 만나는 모서리)",
+            "position": {
+                "x": -4.018,
+                "y": 1.0,
+                "z": -10.585
+            }
+        }
+    ],
+    "objects": [
+        {
+            "id": "301-WALL-001",
+            "type": "WALL",
+            "group": "Room",
+            "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.025
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 8.035,
+                "y": 2.6,
+                "z": 0.05
+            }
+        },
+        {
+            "id": "301-WALL-002",
+            "type": "WALL",
+            "group": "Room",
+            "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -10.61
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 8.035,
+                "y": 2.6,
+                "z": 0.05
+            }
+        },
+        {
+            "id": "301-WALL-003",
+            "type": "WALL",
+            "group": "Room",
+            "position": {
+                "x": -4.043,
+                "y": 0.0,
+                "z": -5.293
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.05,
+                "y": 2.6,
+                "z": 10.585
+            }
+        },
+        {
+            "id": "301-WALL-004",
+            "type": "WALL",
+            "group": "Room",
+            "position": {
+                "x": 4.043,
+                "y": 0.0,
+                "z": -5.293
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.05,
+                "y": 2.6,
+                "z": 10.585
+            }
+        },
+        {
+            "id": "301-BOARD-001",
+            "type": "BOARD",
+            "group": "Boards",
+            "position": {
+                "x": 0.003,
+                "y": 0.9,
+                "z": -0.01
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 2.8,
+                "y": 1.7,
+                "z": 0.02
+            }
+        },
+        {
+            "id": "301-BOARD-002",
+            "type": "BOARD",
+            "group": "Boards",
+            "position": {
+                "x": -0.917,
+                "y": 0.9,
+                "z": -0.4
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 1.2,
+                "y": 0.8,
+                "z": 0.02
+            }
+        },
+        {
+            "id": "301-BOARD-003",
+            "type": "BOARD",
+            "group": "Boards",
+            "position": {
+                "x": 3.618,
+                "y": 0.9,
+                "z": -1.55
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.02,
+                "y": 1.1,
+                "z": 1.9
+            }
+        },
+        {
+            "id": "301-TV-001",
+            "type": "TV",
+            "group": "Boards",
+            "position": {
+                "x": -1.617,
+                "y": 2.0,
+                "z": -4.0
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 1.2,
+                "y": 0.7,
+                "z": 0.02
+            }
+        },
+        {
+            "id": "301-TV-002",
+            "type": "TV",
+            "group": "Boards",
+            "position": {
+                "x": 2.882,
+                "y": 2.0,
+                "z": -4.0
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 1.2,
+                "y": 0.7,
+                "z": 0.02
+            }
+        },
+        {
+            "id": "301-TV-003",
+            "type": "TV",
+            "group": "Boards",
+            "position": {
+                "x": -1.617,
+                "y": 2.0,
+                "z": -8.5
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 1.2,
+                "y": 0.7,
+                "z": 0.02
+            }
+        },
+        {
+            "id": "301-TV-004",
+            "type": "TV",
+            "group": "Boards",
+            "position": {
+                "x": 2.882,
+                "y": 2.0,
+                "z": -8.5
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 1.2,
+                "y": 0.7,
+                "z": 0.02
+            }
+        },
+        {
+            "id": "301-WINDOW-001",
+            "type": "WINDOW",
+            "group": "Room",
+            "position": {
+                "x": 0.682,
+                "y": 0.9,
+                "z": -10.585
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 7.0,
+                "y": 1.6,
+                "z": 0.03
+            }
+        },
+        {
+            "id": "301-DOOR-001",
+            "type": "DOOR",
+            "group": "Doors",
+            "position": {
+                "x": -4.018,
+                "y": 0.0,
+                "z": -2.6
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.06,
+                "y": 2.1,
+                "z": 1.0
+            }
+        },
+        {
+            "id": "301-DOOR-002",
+            "type": "DOOR",
+            "group": "Doors",
+            "position": {
+                "x": -4.018,
+                "y": 0.0,
+                "z": -9.2
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.06,
+                "y": 2.1,
+                "z": 1.8
+            }
+        },
+        {
+            "id": "301-DESK-001",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 2.482,
+                "y": 0.0,
+                "z": -3.06
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-001",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 2.482,
+                "y": 0.8,
+                "z": -2.91
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "1줄 오른쪽",
+                "row": 1,
+                "seat": 2,
+                "roomRow": 1
+            }
+        },
+        {
+            "id": "301-DESK-002",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 1.532,
+                "y": 0.0,
+                "z": -3.06
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-002",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 1.532,
+                "y": 0.8,
+                "z": -2.91
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "1줄 오른쪽",
+                "row": 1,
+                "seat": 1,
+                "roomRow": 1
+            }
+        },
+        {
+            "id": "301-DESK-003",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -1.479,
+                "y": 0.0,
+                "z": -2.742
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-003",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -1.479,
+                "y": 0.8,
+                "z": -2.592
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "1줄 왼쪽",
+                "row": 1,
+                "seat": 3,
+                "roomRow": 1
+            }
+        },
+        {
+            "id": "301-DESK-004",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -2.429,
+                "y": 0.0,
+                "z": -2.742
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-004",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -2.429,
+                "y": 0.8,
+                "z": -2.592
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "1줄 왼쪽",
+                "row": 1,
+                "seat": 2,
+                "roomRow": 1
+            }
+        },
+        {
+            "id": "301-DESK-005",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -3.379,
+                "y": 0.0,
+                "z": -2.742
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-005",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -3.379,
+                "y": 0.8,
+                "z": -2.592
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "1줄 왼쪽",
+                "row": 1,
+                "seat": 1,
+                "roomRow": 1
+            }
+        },
+        {
+            "id": "301-DESK-006",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 3.083,
+                "y": 0.0,
+                "z": -4.56
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-006",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 3.083,
+                "y": 0.8,
+                "z": -4.41
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "2~5줄 오른쪽",
+                "row": 1,
+                "seat": 3,
+                "roomRow": 2
+            }
+        },
+        {
+            "id": "301-DESK-007",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 2.132,
+                "y": 0.0,
+                "z": -4.56
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-007",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 2.132,
+                "y": 0.8,
+                "z": -4.41
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "2~5줄 오른쪽",
+                "row": 1,
+                "seat": 2,
+                "roomRow": 2
+            }
+        },
+        {
+            "id": "301-DESK-008",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 1.183,
+                "y": 0.0,
+                "z": -4.56
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-008",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 1.183,
+                "y": 0.8,
+                "z": -4.41
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "2~5줄 오른쪽",
+                "row": 1,
+                "seat": 1,
+                "roomRow": 2
+            }
+        },
+        {
+            "id": "301-DESK-009",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -0.693,
+                "y": 0.0,
+                "z": -4.36
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-009",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -0.693,
+                "y": 0.8,
+                "z": -4.21
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "2줄 왼쪽",
+                "row": 1,
+                "seat": 4,
+                "roomRow": 2
+            }
+        },
+        {
+            "id": "301-DESK-010",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -1.643,
+                "y": 0.0,
+                "z": -4.36
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-010",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -1.643,
+                "y": 0.8,
+                "z": -4.21
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "2줄 왼쪽",
+                "row": 1,
+                "seat": 3,
+                "roomRow": 2
+            }
+        },
+        {
+            "id": "301-DESK-011",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -2.592,
+                "y": 0.0,
+                "z": -4.36
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-011",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -2.592,
+                "y": 0.8,
+                "z": -4.21
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "2줄 왼쪽",
+                "row": 1,
+                "seat": 2,
+                "roomRow": 2
+            }
+        },
+        {
+            "id": "301-DESK-012",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -3.542,
+                "y": 0.0,
+                "z": -4.36
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-012",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -3.542,
+                "y": 0.8,
+                "z": -4.21
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "2줄 왼쪽",
+                "row": 1,
+                "seat": 1,
+                "roomRow": 2
+            }
+        },
+        {
+            "id": "301-DESK-013",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 3.083,
+                "y": 0.0,
+                "z": -6.06
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-013",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 3.083,
+                "y": 0.8,
+                "z": -5.91
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "2~5줄 오른쪽",
+                "row": 2,
+                "seat": 3,
+                "roomRow": 3
+            }
+        },
+        {
+            "id": "301-DESK-014",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 2.132,
+                "y": 0.0,
+                "z": -6.06
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-014",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 2.132,
+                "y": 0.8,
+                "z": -5.91
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "2~5줄 오른쪽",
+                "row": 2,
+                "seat": 2,
+                "roomRow": 3
+            }
+        },
+        {
+            "id": "301-DESK-015",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 1.183,
+                "y": 0.0,
+                "z": -6.06
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-015",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 1.183,
+                "y": 0.8,
+                "z": -5.91
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "2~5줄 오른쪽",
+                "row": 2,
+                "seat": 1,
+                "roomRow": 3
+            }
+        },
+        {
+            "id": "301-DESK-016",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -0.693,
+                "y": 0.0,
+                "z": -5.11
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-016",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -0.693,
+                "y": 0.8,
+                "z": -4.96
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "3줄 왼쪽",
+                "row": 1,
+                "seat": 4,
+                "roomRow": 3
+            }
+        },
+        {
+            "id": "301-DESK-017",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -1.643,
+                "y": 0.0,
+                "z": -5.11
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-017",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -1.643,
+                "y": 0.8,
+                "z": -4.96
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "3줄 왼쪽",
+                "row": 1,
+                "seat": 3,
+                "roomRow": 3
+            }
+        },
+        {
+            "id": "301-DESK-018",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -2.592,
+                "y": 0.0,
+                "z": -5.11
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-018",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -2.592,
+                "y": 0.8,
+                "z": -4.96
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "3줄 왼쪽",
+                "row": 1,
+                "seat": 2,
+                "roomRow": 3
+            }
+        },
+        {
+            "id": "301-DESK-019",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -3.542,
+                "y": 0.0,
+                "z": -5.11
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-019",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -3.542,
+                "y": 0.8,
+                "z": -4.96
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "3줄 왼쪽",
+                "row": 1,
+                "seat": 1,
+                "roomRow": 3
+            }
+        },
+        {
+            "id": "301-DESK-020",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 3.083,
+                "y": 0.0,
+                "z": -7.56
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-020",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 3.083,
+                "y": 0.8,
+                "z": -7.41
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "2~5줄 오른쪽",
+                "row": 3,
+                "seat": 3,
+                "roomRow": 4
+            }
+        },
+        {
+            "id": "301-DESK-021",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 2.132,
+                "y": 0.0,
+                "z": -7.56
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-021",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 2.132,
+                "y": 0.8,
+                "z": -7.41
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "2~5줄 오른쪽",
+                "row": 3,
+                "seat": 2,
+                "roomRow": 4
+            }
+        },
+        {
+            "id": "301-DESK-022",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 1.183,
+                "y": 0.0,
+                "z": -7.56
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-022",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 1.183,
+                "y": 0.8,
+                "z": -7.41
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "2~5줄 오른쪽",
+                "row": 3,
+                "seat": 1,
+                "roomRow": 4
+            }
+        },
+        {
+            "id": "301-DESK-023",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -1.643,
+                "y": 0.0,
+                "z": -6.73
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-023",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -1.643,
+                "y": 0.8,
+                "z": -6.58
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "4줄 왼쪽",
+                "row": 1,
+                "seat": 3,
+                "roomRow": 4
+            }
+        },
+        {
+            "id": "301-DESK-024",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -2.592,
+                "y": 0.0,
+                "z": -6.73
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-024",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -2.592,
+                "y": 0.8,
+                "z": -6.58
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "4줄 왼쪽",
+                "row": 1,
+                "seat": 2,
+                "roomRow": 4
+            }
+        },
+        {
+            "id": "301-DESK-025",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -3.542,
+                "y": 0.0,
+                "z": -6.73
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-025",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -3.542,
+                "y": 0.8,
+                "z": -6.58
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "4줄 왼쪽",
+                "row": 1,
+                "seat": 1,
+                "roomRow": 4
+            }
+        },
+        {
+            "id": "301-DESK-026",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 3.083,
+                "y": 0.0,
+                "z": -9.06
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-026",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 3.083,
+                "y": 0.8,
+                "z": -8.91
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "2~5줄 오른쪽",
+                "row": 4,
+                "seat": 3,
+                "roomRow": 5
+            }
+        },
+        {
+            "id": "301-DESK-027",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 2.132,
+                "y": 0.0,
+                "z": -9.06
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-027",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 2.132,
+                "y": 0.8,
+                "z": -8.91
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "2~5줄 오른쪽",
+                "row": 4,
+                "seat": 2,
+                "roomRow": 5
+            }
+        },
+        {
+            "id": "301-DESK-028",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 1.183,
+                "y": 0.0,
+                "z": -9.06
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-028",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 1.183,
+                "y": 0.8,
+                "z": -8.91
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "2~5줄 오른쪽",
+                "row": 4,
+                "seat": 1,
+                "roomRow": 5
+            }
+        },
+        {
+            "id": "301-DESK-029",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -1.643,
+                "y": 0.0,
+                "z": -8.56
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-029",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -1.643,
+                "y": 0.8,
+                "z": -8.41
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "5줄 왼쪽",
+                "row": 1,
+                "seat": 3,
+                "roomRow": 5
+            }
+        },
+        {
+            "id": "301-DESK-030",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -2.592,
+                "y": 0.0,
+                "z": -8.56
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-030",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -2.592,
+                "y": 0.8,
+                "z": -8.41
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "5줄 왼쪽",
+                "row": 1,
+                "seat": 2,
+                "roomRow": 5
+            }
+        },
+        {
+            "id": "301-DESK-031",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -3.542,
+                "y": 0.0,
+                "z": -8.56
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.93,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-031",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -3.542,
+                "y": 0.8,
+                "z": -8.41
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "5줄 왼쪽",
+                "row": 1,
+                "seat": 1,
+                "roomRow": 5
+            }
+        },
+        {
+            "id": "301-DESK-032",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 2.397,
+                "y": 0.0,
+                "z": -1.415
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 1.38,
+                "y": 0.7,
+                "z": 0.75
+            }
+        },
+        {
+            "id": "301-PC-032",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 2.397,
+                "y": 0.8,
+                "z": -1.265
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.708,
+                "y": 0.398,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "교탁",
+                "row": 0,
+                "seat": 1
+            }
+        }
+    ]
+}

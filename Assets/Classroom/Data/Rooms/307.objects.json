@@ -1,0 +1,99 @@
+{
+    "room": "307",
+    "layout": {
+        "path": "aisle",
+        "aisles": [
+            0.0
+        ],
+        "seatOffsetZ": -0.8,
+        "size": {
+            "x": 9.8,
+            "y": 3.0,
+            "z": 14.0
+        },
+        "estimates": 6
+    },
+    "refs": [],
+    "objects": [
+        {
+            "id": "307-WALL-001",
+            "type": "WALL",
+            "group": "Room",
+            "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.025
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 9.8,
+                "y": 3.0,
+                "z": 0.05
+            }
+        },
+        {
+            "id": "307-WALL-002",
+            "type": "WALL",
+            "group": "Room",
+            "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -14.025
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 9.8,
+                "y": 3.0,
+                "z": 0.05
+            }
+        },
+        {
+            "id": "307-WALL-003",
+            "type": "WALL",
+            "group": "Room",
+            "position": {
+                "x": -4.925,
+                "y": 0.0,
+                "z": -7.0
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.05,
+                "y": 3.0,
+                "z": 14.0
+            }
+        },
+        {
+            "id": "307-WALL-004",
+            "type": "WALL",
+            "group": "Room",
+            "position": {
+                "x": 4.925,
+                "y": 0.0,
+                "z": -7.0
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.05,
+                "y": 3.0,
+                "z": 14.0
+            }
+        },
+        {
+            "id": "307-DOOR-001",
+            "type": "DOOR",
+            "group": "Doors",
+            "position": {
+                "x": 4.9,
+                "y": 0.0,
+                "z": -12.7
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.06,
+                "y": 2.1,
+                "z": 1.8
+            }
+        }
+    ]
+}

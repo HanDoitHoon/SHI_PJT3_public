@@ -1,0 +1,29 @@
+{
+    "_help": [
+        "실측값으로 방 모델을 만드는 입력. 길이는 전부 cm.",
+        "기준 자세: 교실 뒤에 서서 칠판(앞벽)을 본다. fromLeft = 왼쪽 벽에서 거리, fromFront = 앞벽(칠판 벽)에서 거리, height = 바닥에서 높이.",
+        "refs: 홀로렌즈로 손끝을 대서 방을 맞출 고정점 2개. 서로 멀수록(대각선) 정확하다. 매일 같은 곳을 짚을 수 있는 모서리로.",
+        "blocks: 같은 간격으로 놓인 책상 묶음. 통로를 사이에 둔 왼쪽/오른쪽 묶음을 각각 하나씩. seats = 한 줄 자리 수, seatPitch = 자리 간 간격(모니터 중심끼리).",
+        "monitor.fromDeskFront = 책상 앞쪽 끝(칠판 쪽)에서 모니터 화면까지 거리. monitor.bottom = 책상 윗면에서 화면 아래 끝까지.",
+        "skip: 비어 있는 자리 [블록 이름, 줄(앞에서 1부터), 자리(왼쪽에서 1부터)]. 번호는 건너뛴 자리를 빼고 앞줄부터, 줄 안에서는 왼쪽에서 오른쪽으로 매긴다.",
+        "만들기: Server/.venv/Scripts/python -m tools.build_room ../Assets/Classroom/Data/Rooms/example.spec.json"
+    ],
+    "room": "LAB",
+    "size": { "width": 820, "depth": 1050, "height": 280 },
+    "refs": [
+        { "id": "A", "name": "칠판 왼쪽 아래 모서리", "fromLeft": 210, "fromFront": 0, "height": 90 },
+        { "id": "B", "name": "뒷문 문틀 앞쪽 모서리", "fromLeft": 820, "fromFront": 880, "height": 100 }
+    ],
+    "board": { "fromLeft": 210, "width": 400, "bottom": 90, "height": 120 },
+    "doors": [
+        { "wall": "right", "from": 60, "width": 90, "height": 210 },
+        { "wall": "right", "from": 880, "width": 90, "height": 210 }
+    ],
+    "desk": { "depth": 60, "height": 73 },
+    "monitor": { "width": 54, "height": 32, "bottom": 8, "fromDeskFront": 15 },
+    "blocks": [
+        { "name": "왼쪽", "fromLeft": 60, "firstRowFromFront": 260, "rows": 6, "rowPitch": 120, "seats": 3, "seatPitch": 65 },
+        { "name": "오른쪽", "fromLeft": 465, "firstRowFromFront": 260, "rows": 6, "rowPitch": 120, "seats": 3, "seatPitch": 65 }
+    ],
+    "skip": [["오른쪽", 6, 3]]
+}

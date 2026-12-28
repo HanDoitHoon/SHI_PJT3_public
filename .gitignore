@@ -1,0 +1,65 @@
+# Unity generated
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# IDE / generated project files
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Build output
+*.apk
+*.aab
+*.unitypackage
+crashlytics-build.properties
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Blender auto-backups
+*.blend1
+*.blend2
+
+# Python server
+Server/.venv/
+Server/data/
+__pycache__/
+*.pyc
+
+# Malgun Gothic is a Windows system font and may not be redistributed.
+# HoloClassroom > Add App Layer To Scene regenerates it from C:\Windows\Fonts on each PC.
+# (Switch to Noto Sans KR, OFL-licensed, to commit a font.)
+/Assets/Classroom/Fonts/MalgunGothic*
+/Assets/Classroom/Fonts.meta
+
+# UWP signing certificate (holds a private key): create your own in
+# Player Settings > Publishing Settings > Certificate > Create
+*.pfx
+*.pfx.meta
+
+# Presentation files: kept on the PC only, never pushed
+/Captures/
+/Server/*.ppt
+/Server/*.pptx
+/Server/*.pdf

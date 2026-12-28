@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>안경 상황 기록</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f5f5f4; --surface: #ffffff; --line: #e2e2e0; --wall: #8d8d89; --room: #f8f8f7;
+  --ink: #191919; --ink-2: #666666; --path: #257de0; --path-old: #8a8a86;
+  --good: #0aac23; --warning: #fbb315; --critical: #dc3c3d; --wash: #eef4fc;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #101010; --surface: #191919; --line: #303030; --wall: #7b7b7b; --room: #1f1f1f;
+    --ink: #efefef; --ink-2: #9c9c9c; --path: #338ced; --path-old: #8b8b8b; --wash: #1c2a3a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 14px/1.5 "Pretendard", "Malgun Gothic", system-ui, sans-serif; }
+main { max-width: 1480px; margin: 0 auto; padding: 20px 24px 32px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 16px; }
+h1 { font-size: 20px; margin: 0 auto 0 0; }
+h2 { font-size: 14px; margin: 0; }
+.link { display: inline-flex; align-items: center; gap: 8px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--path-old); flex: none; }
+.dot.on { background: var(--good); }
+.dot.err { background: var(--critical); }
+select, button { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+button { cursor: pointer; }
+button[aria-pressed="true"] { border-color: var(--path); background: var(--wash); }
+:focus-visible { outline: 2px solid var(--path); outline-offset: 2px; }
+.tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-width: 0; }
+.tile .k { color: var(--ink-2); font-size: 13px; }
+.tile .v { font-size: 20px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.tile .s { color: var(--ink-2); font-size: 12px; }
+.cols { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 12fr); gap: 12px; align-items: start; }
+.side { display: grid; gap: 12px; min-width: 0; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.head h2 { margin-right: auto; }
+.head button { padding: 3px 10px; font-size: 13px; }
+#map { display: block; width: 100%; height: auto; max-height: 82vh; touch-action: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--ink-2); font-size: 12px; margin-top: 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+ul.check { list-style: none; margin: 0; padding: 0; }
+ul.check li { display: flex; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
+ul.check li:first-child { border-top: 0; }
+ul.check .n { flex: 1; min-width: 0; }
+ul.check .d { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.state { display: inline-flex; align-items: center; gap: 6px; min-width: 76px; }
+.state svg { flex: none; }
+pre#describe { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 13px; }
+.events { max-height: 44vh; overflow: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { white-space: nowrap; position: sticky; top: 0; background: var(--surface); text-align: left; color: var(--ink-2); font-weight: 500; font-size: 12px; padding: 4px 8px 6px 0; z-index: 1; }
+td { border-top: 1px solid var(--line); padding: 6px 8px 6px 0; vertical-align: top; }
+td.t, td.q { font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; }
+td.r { color: var(--ink-2); white-space: nowrap; }
+td .reply { color: var(--ink-2); font-size: 13px; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--wash); }
+tr.raw td { cursor: auto; padding: 0 0 8px; border-top: 0; }
+tr.raw pre { margin: 0; padding: 8px 10px; background: var(--page); border-radius: 8px; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.empty { color: var(--ink-2); padding: 12px 0; }
+#tip { position: fixed; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 4px 16px rgb(0 0 0 / .16); padding: 8px 10px; font-size: 13px; max-width: 280px; z-index: 5; }
+#tip b { display: block; }
+#tip span { color: var(--ink-2); }
+@media (max-width: 1000px) { .cols { grid-template-columns: 1fr; } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } main { padding: 16px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>안경 상황 기록</h1>
+    <div class="link" role="status"><i class="dot" id="dot"></i><span id="link">불러오는 중</span></div>
+    <label>세션 <select id="session"></select></label>
+  </header>
+
+  <section class="tiles" aria-label="지금 상태">
+    <div class="card tile"><div class="k">마지막 위치</div><div class="v" id="where">–</div><div class="s" id="whereS"></div></div>
+    <div class="card tile"><div class="k">위치 보정</div><div class="v" id="placed">–</div><div class="s" id="placedS"></div></div>
+    <div class="card tile"><div class="k">점검</div><div class="v" id="check">–</div><div class="s" id="checkS"></div></div>
+    <div class="card tile"><div class="k">받은 기록</div><div class="v" id="count">–</div><div class="s" id="countS"></div></div>
+    <div class="card tile"><div class="k">이동 거리</div><div class="v" id="walked">–</div><div class="s" id="walkedS"></div></div>
+  </section>
+
+  <div class="cols">
+    <section class="card">
+      <div class="head"><h2>이동 경로</h2><div id="floors"></div></div>
+      <svg id="map" viewBox="0 0 678 923" role="img" aria-label="도면 위의 이동 경로"></svg>
+      <div class="legend">
+        <span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="var(--path)" stroke-width="2"/></svg>보정 후 경로</span>
+        <span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="var(--path-old)" stroke-width="2" stroke-dasharray="4 4"/></svg>보정 전이거나 어긋난 구간 (실제 위치와 다름)</span>
+        <span><svg width="14" height="14"><circle cx="7" cy="7" r="4.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/></svg>명령·점검한 곳</span>
+        <span><svg width="14" height="14"><rect x="3" y="3" width="8" height="8" fill="var(--ink)"/></svg>인식한 문</span>
+        <span><svg width="16" height="16"><path d="M8 1 L13 14 L8 11 L3 14 Z" fill="var(--path)"/></svg>마지막 위치와 방향</span>
+      </div>
+    </section>
+
+    <div class="side">
+      <section class="card">
+        <div class="head"><h2 id="listTitle">점검표</h2></div>
+        <ul class="check" id="list"></ul>
+      </section>
+      <section class="card">
+        <div class="head"><h2>LLM에 전달할 상황 요약</h2></div>
+        <pre id="describe"></pre>
+      </section>
+      <section class="card">
+        <div class="head"><h2>기록</h2><div id="kinds" role="group" aria-label="기록 종류"></div></div>
+        <div class="events" tabindex="0" aria-label="기록 목록">
+          <table><thead><tr><th>시각</th><th>내용</th><th>장소</th><th>번호</th></tr></thead><tbody id="rows"></tbody></table>
+          <div class="empty" id="noRows" hidden>이 종류의 기록이 아직 없어요.</div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<div id="tip" hidden></div>
+
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const LIVE_S = 25;          // the glasses send at least every 10 s while connected
+const JUMP_M = 3;           // farther than this between two samples = the plan was moved, not a walk
+const SLIP_M = 1;           // a new calibration that moves the plan this much shows it had slipped
+const KINDS = {
+  main: ['주요', e => e.type !== 'pose' && e.type !== 'position_check'],
+  door: ['문', e => e.type.startsWith('door_')],
+  check: ['점검', e => e.type.startsWith('check')],
+  voice: ['명령', e => e.type.startsWith('voice')],
+  pos: ['위치', e => /^(position|tracking|place|align)/.test(e.type) || /^mark /.test(e.phrase || '')],
+  link: ['연결', e => /^(server|session)_/.test(e.type)],
+  all: ['전체', () => true],
+};
+let floors = [], events = new Map(), after = 0, session = null, pinned = false, kind = 'main', floor = null, floorPicked = false;
+let state = null, shown = [], open = new Set();
+
+const el = (tag, attrs = {}, text) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (text != null) n.textContent = text; return n; };
+const h = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const clock = t => new Date(t).toTimeString().slice(0, 8);
+const day = t => new Date(t).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' });
+const ago = s => s < 60 ? `${Math.max(0, Math.round(s))}초 전` : s < 3600 ? `${Math.floor(s / 60)}분 전` : s < 86400 ? `${Math.floor(s / 3600)}시간 전` : `${Math.floor(s / 86400)}일 전`;
+const ppm = () => (floors.find(f => f.name === floor) || {}).ppm || 20;
+const get = async u => { const r = await fetch(u); const d = await r.json(); if (!r.ok) throw new Error(d.error || r.status); return d; };
+
+// Records of app 1.0.34 and older do not say whether the plan was calibrated: work it out from the "mark two" reply.
+function sorted() {
+  const list = [...events.values()].sort((a, b) => a.seq - b.seq);
+  let done = false;
+  for (const e of list) {
+    if (typeof e.placed === 'boolean') done = e.placed;
+    else if (e.phrase === 'mark two' && (e.reply || '').includes('보정을 마쳤')) done = true;
+    e.ok = done; e.slip = e.slipM || 0;
+  }
+  // Marking the two points again moved the plan: until then it had slipped by that much. Take the trust
+  // back from the walk before it, as far as the last break (lost records or a jump), where it slipped.
+  const gap = (a, b) => a.map && b.map ? Math.hypot(a.map[0] - b.map[0], a.map[1] - b.map[1]) / 20 : 0;
+  for (let i = 1; i + 1 < list.length; i++) {
+    if (list[i].phrase !== 'mark two' || !list[i - 1].ok) continue;
+    const m = gap(list[i], list[i + 1]);
+    if (m < SLIP_M) continue;
+    for (let j = i; j >= 0 && list[j].ok; j--) {
+      list[j].ok = false; list[j].slip = m;
+      if (j && (list[j].seq !== list[j - 1].seq + 1 || gap(list[j], list[j - 1]) > JUMP_M && list[j - 1].phrase === 'mark two')) break;
+    }
+  }
+  return list;
+}
+
+// Walks: runs of samples on one floor, cut where records are missing, the plan jumped or calibration changed.
+function walks(list) {
+  const out = []; let run = null, prev = null;
+  for (const e of list) {
+    if (!e.map || !e.aligned) { prev = null; continue; }
+    const step = prev && prev.floor === e.floor ? Math.hypot(e.map[0] - prev.map[0], e.map[1] - prev.map[1]) / 20 : Infinity;
+    if (!run || !prev || e.ok !== run.ok || e.floor !== run.floor || e.seq !== prev.seq + 1 || step > JUMP_M)
+      out.push(run = { ok: e.ok, floor: e.floor, pts: [], m: 0 });
+    else run.m += step;
+    run.pts.push(e); prev = e;
+  }
+  return out;
+}
+
+function drawMap(list) {
+  const svg = $('map'), f = floors.find(x => x.name === floor);
+  svg.replaceChildren();
+  if (f) {
+    const px = f.walls[0].map(p => p[0]), py = f.walls[0].map(p => p[1]);
+    svg.setAttribute('viewBox', `0 0 ${Math.max(...px) + 20} ${Math.max(...py) + 20}`);
+    svg.append(el('polygon', { points: f.walls[0].join(' '), fill: 'var(--room)' }));
+    f.walls.forEach((w, i) => svg.append(el('polyline', { points: w.join(' '), fill: 'none', stroke: 'var(--wall)', 'stroke-width': i ? 1.5 : 3, 'stroke-linejoin': 'round' })));
+    for (const r of f.rooms) if (r.labeled) {
+      const [x0, y0, x1, y1] = r.rect, w = x1 - x0, size = Math.min(15, Math.max(9, w / (r.name.length * .95)));
+      svg.append(el('text', { x: (x0 + x1) / 2, y: (y0 + y1) / 2, 'text-anchor': 'middle', 'dominant-baseline': 'middle', 'font-size': size, fill: 'var(--ink-2)' }, r.name));
+    }
+  }
+  const all = walks(list);
+  for (const w of all.filter(w => w.floor === floor && w.pts.length > 1).sort((a, b) => a.ok - b.ok))
+    svg.append(el('polyline', { points: w.pts.map(e => e.map.join(',')).join(' '), fill: 'none', stroke: w.ok ? 'var(--path)' : 'var(--path-old)', 'stroke-width': w.ok ? 3 : 2, 'stroke-dasharray': w.ok ? 'none' : '6 6', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+  const doors = new Map();
+  for (const e of list) if (e.type === 'door_seen' && e.floor === floor && e.doorMap) doors.set(e.doorId || e.door, e);
+  for (const d of doors.values()) {
+    const [x, y] = d.doorMap;
+    svg.append(el('rect', { x: x - 5, y: y - 5, width: 10, height: 10, fill: 'var(--ink)', stroke: 'var(--surface)', 'stroke-width': 2 }));
+    svg.append(el('text', { x: x + 10, y: y + 4, 'font-size': 13, 'font-weight': 600, fill: 'var(--ink)', stroke: 'var(--surface)', 'stroke-width': 3, 'paint-order': 'stroke' }, d.door));
+  }
+  for (const e of list) if (e.floor === floor && e.map && (e.type === 'voice_command' || e.type === 'check_result'))
+    svg.append(el('circle', { cx: e.map[0], cy: e.map[1], r: 5.5, fill: 'var(--surface)', stroke: 'var(--ink)', 'stroke-width': 2 }));
+  const s = state.snapshot;
+  if (s && s.aligned && s.floor === floor && s.map)
+    svg.append(el('path', { d: 'M0 -16 L10 12 L0 6 L-10 12 Z', transform: `translate(${s.map}) rotate(${s.heading || 0})`, fill: 'var(--path)', stroke: 'var(--surface)', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+  svg.append(el('circle', { id: 'spot', r: 9, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2, visibility: 'hidden' }));
+  shown = list.filter(e => e.floor === floor && e.map);
+  return all;
+}
+
+const ICON = {
+  pass: ['var(--good)', 'M4 8.5 L7 11.5 L12 5'], fail: ['var(--critical)', 'M5 5 L11 11 M11 5 L5 11'],
+  skipped: ['var(--warning)', 'M4.5 8 H11.5'], pending: ['var(--path-old)', ''],
+};
+function drawList(c) {
+  $('listTitle').textContent = c ? c.title : '점검표';
+  const ul = $('list'); ul.replaceChildren();
+  if (!c || !c.items || !c.items.length) { ul.append(h('li', 'empty', '받은 점검표가 없어요.')); return; }
+  const names = { pass: c.passLabel || '정상', fail: c.failLabel || '이상', skipped: '건너뜀', pending: '남음' };
+  for (const i of c.items) {
+    const li = h('li'), st = h('span', 'state'), [color, d] = ICON[i.status] || ICON.pending;
+    const svg = el('svg', { width: 16, height: 16, viewBox: '0 0 16 16', 'aria-hidden': 'true' });
+    svg.append(el('circle', { cx: 8, cy: 8, r: 7, fill: i.status === 'pending' ? 'none' : color, stroke: color, 'stroke-width': 1.5 }));
+    if (d) svg.append(el('path', { d, stroke: i.status === 'skipped' ? '#191919' : '#fff', 'stroke-width': 2, fill: 'none', 'stroke-linecap': 'round' }));
+    st.append(svg, names[i.status] || i.status);
+    li.append(st, h('span', 'n', i.title), h('span', 'd', i.distM != null ? `${i.distM.toFixed(1)} m` : '위치 미등록'));
+    ul.append(li);
+  }
+}
+
+function drawRows(list) {
+  const body = $('rows'), rows = list.filter(KINDS[kind][1]).reverse().slice(0, 400);
+  body.replaceChildren();
+  for (const e of rows) {
+    const tr = h('tr'), what = h('td', null, e.say);
+    tr.tabIndex = 0; tr.setAttribute('aria-expanded', open.has(e.seq));
+    if (e.reply) what.append(h('div', 'reply', e.reply));
+    tr.append(h('td', 't', clock(e.t)), what, h('td', 'r', e.room ? `${e.floor} ${e.room}` : ''), h('td', 'q', e.seq));
+    const toggle = () => { open.has(e.seq) ? open.delete(e.seq) : open.add(e.seq); drawRows(sorted()); };
+    tr.onclick = toggle;
+    tr.onkeydown = k => { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); toggle(); } };
+    body.append(tr);
+    if (open.has(e.seq)) {
+      const { row, say, ok, slip, ...raw } = e, r = h('tr', 'raw'), td = h('td'); td.colSpan = 4;
+      td.append(h('pre', null, JSON.stringify(raw, null, 1))); r.append(td); body.append(r);
+    }
+  }
+  $('noRows').hidden = rows.length > 0;
+}
+
+function drawLink() {
+  if (!state || !state.session) { $('link').textContent = '받은 기록이 없어요'; return; }
+  const s = state.received ? Date.now() / 1000 - state.received + state.skew : Infinity;
+  const on = s < LIVE_S;
+  $('dot').className = 'dot' + (on ? ' on' : '');
+  $('link').textContent = on ? `안경 연결됨 · ${ago(s)} 수신` : `안경 연결 안 됨 · 마지막 수신 ${ago(s)}`;
+}
+
+function buttons(box, items, current, pick) {
+  box.replaceChildren(...items.map(([id, name]) => { const b = h('button', null, name); b.type = 'button'; b.setAttribute('aria-pressed', id === current); b.onclick = () => pick(id); return b; }));
+  box.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px';
+}
+
+function draw() {
+  drawLink();
+  if (!state.session) return;
+  const list = sorted(), s = state.snapshot || {}, c = s.checklist, last = list[list.length - 1] || {};
+  const used = [...new Set(list.filter(e => e.map).map(e => e.floor))];
+  if (!floorPicked && s.floor) floor = s.floor;
+  if (!floor) floor = used[0] || (floors[0] || {}).name;
+  buttons($('floors'), (used.length ? used : [floor]).map(f => [f, f]), floor, f => { floor = f; floorPicked = true; draw(); });
+  buttons($('kinds'), Object.entries(KINDS).map(([k, v]) => [k, v[0]]), kind, k => { kind = k; draw(); });
+
+  $('where').textContent = s.aligned ? [s.floor, s.room].filter(Boolean).join(' ') : '위치 없음';
+  $('whereS').textContent = last.t ? `${day(last.t)} ${clock(last.t)}` : '';
+  const ok = typeof s.placed === 'boolean' ? s.placed : !!last.ok;
+  $('placed').textContent = ok ? (s.autoFixed ? '자동 보정됨' : '완료') : s.slipM ? '확인 필요' : '보정 전';
+  $('placedS').textContent = ok ? (s.autoFixed ? '⚠ 튄 위치를 되돌렸어요 · 문 스티커로 확인 전' : '걷는 동안 어긋날 수 있어요') : s.slipM ? `⚠ 약 ${s.slipM.toFixed(0)} m 차이 · 문 스티커나 기준점으로 확인` : '시작 추정 위치예요';
+  $('check').textContent = c ? `${c.total - c.pending} / ${c.total}개` : '–';
+  $('checkS').textContent = c ? `${c.active ? '진행 중' : '시작 전'} · ${c.passLabel} ${c.pass} · ${c.failLabel} ${c.fail} · 건너뜀 ${c.skipped}` : '';
+  $('count').textContent = `${state.count.toLocaleString()}건`;
+  $('countS').textContent = state.missing ? `⚠ ${state.missing}건 빠짐` : '빠진 기록 없음';
+  const m = drawMap(list).filter(w => w.ok).reduce((a, w) => a + w.m, 0);
+  $('walked').textContent = `${m.toFixed(0)} m`;
+  $('walkedS').textContent = '보정 후 걸은 거리';
+  drawList(c);
+  $('describe').textContent = (state.describe || []).join('\n');
+  drawRows(list);
+}
+
+$('map').addEventListener('pointermove', ev => {
+  const svg = $('map'), m = svg.getScreenCTM(); if (!m || !shown.length) return;
+  const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m.inverse());
+  let best = null, d = 30;
+  for (const e of shown) { const q = Math.hypot(e.map[0] - p.x, e.map[1] - p.y) - (e.type === 'pose' ? 0 : 6); if (q < d) { d = q; best = e; } }
+  const tip = $('tip'), spot = $('spot');
+  tip.hidden = !best; spot.setAttribute('visibility', best ? 'visible' : 'hidden');
+  if (!best) return;
+  spot.setAttribute('cx', best.map[0]); spot.setAttribute('cy', best.map[1]);
+  tip.replaceChildren(h('b', null, best.say), h('span', null, `${clock(best.t)} · ${best.room || '이름 없는 곳'}${best.ok ? '' : best.slip ? ` · 약 ${best.slip.toFixed(0)} m 어긋남` : ' · 보정 전'}`));
+  tip.style.left = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8) + 'px';
+  tip.style.top = Math.min(ev.clientY + 14, innerHeight - tip.offsetHeight - 8) + 'px';
+});
+$('map').addEventListener('pointerleave', () => { $('tip').hidden = true; $('spot')?.setAttribute('visibility', 'hidden'); });
+$('session').onchange = e => { pinned = e.target.selectedIndex > 0; reset(e.target.value); poll(); };
+
+function reset(id) { session = id; events = new Map(); after = 0; open.clear(); floor = null; floorPicked = false; }
+
+let busy = false, again = false;
+async function poll() {
+  if (busy) { again = true; return; }
+  busy = true;
+  try {
+    const list = await get('/api/sessions');
+    if (!pinned && list.length && list[0].session !== session) reset(list[0].session);   // follow the newest run
+    const sel = $('session');
+    sel.replaceChildren(...list.map((s, i) => { const o = h('option', null, `${day(s.first)} ${clock(s.first)} · ${s.n}건${i ? '' : ' (최신)'}`); o.value = s.session; return o; }));
+    if (session) sel.value = session;
+    const asked = session, d = await get(`/api/session?after=${after}${session ? '&id=' + encodeURIComponent(session) : ''}`);
+    if (asked === session) {
+      const fresh = d.events && d.events.length, first = !state || state.session !== d.session, stamp = state && state.received;
+      for (const e of d.events || []) { events.set(e.seq, e); after = Math.max(after, e.row); }
+      d.skew = d.now - Date.now() / 1000; state = d;
+      if (fresh || first || stamp !== d.received) draw(); else drawLink();
+    }
+  } catch (e) {
+    $('dot').className = 'dot err'; $('link').textContent = e instanceof TypeError ? '대시보드 프로그램이 꺼져 있어요' : '기록을 읽지 못했어요: ' + e.message;
+  }
+  busy = false;
+  if (again) { again = false; poll(); }
+}
+(async () => { try { floors = await get('/api/floors'); } catch (e) {} await poll(); setInterval(poll, 2000); })();
+</script>
+</body>
+</html>

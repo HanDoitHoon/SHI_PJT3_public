@@ -1,0 +1,27 @@
+{
+  "about": "도구 선택 평가: 말 -> 실행돼야 할 도구(none = 아무것도 실행하면 안 됨). noise는 2026-12-09~10 실제 기록(data/agent_trace.jsonl)에서 llama3.2:3b가 save_place 등을 실행한 엿들은 말.",
+  "cases": [
+    {"text": "307호 가는 길 알려줘", "tool": "navigate"},
+    {"text": "저기 307 쪽으로 데려다줄래?", "tool": "navigate"},
+    {"text": "비상구 어디야", "tool": "navigate_exit"},
+    {"text": "여기를 계단실 1로 저장해", "tool": "save_place"},
+    {"text": "여기 화장실로 기억해 줘", "tool": "save_place"},
+    {"text": "안내 그만해", "tool": "stop_navigation"},
+    {"text": "길 안내 이제 꺼줄래?", "tool": "stop_navigation"},
+    {"text": "어디 갈 수 있어?", "tool": "places"},
+    {"text": "점검 몇 대 남았어", "tool": "inspect_status"},
+    {"text": "이 PC 정보 보여줘", "tool": "info"},
+    {"text": "뱀", "tool": "none", "noise": true},
+    {"text": "정신", "tool": "none", "noise": true},
+    {"text": "2차례", "tool": "none", "noise": true},
+    {"text": "생각한 거랑", "tool": "none", "noise": true},
+    {"text": "뭔가, 뭔가 다름", "tool": "none", "noise": true},
+    {"text": "아잉 맥헌", "tool": "none", "noise": true},
+    {"text": "긴 허브 올리셨나요?", "tool": "none", "noise": true},
+    {"text": "제가 생각했을 때는", "tool": "none", "noise": true},
+    {"text": "항상 갖고 놀아야겠다", "tool": "none", "noise": true},
+    {"text": "이거, 초이스", "tool": "none", "noise": true},
+    {"text": "아 배고프다", "tool": "none", "noise": true},
+    {"text": "어제 그거 봤어?", "tool": "none", "noise": true}
+  ]
+}

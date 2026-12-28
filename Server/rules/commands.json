@@ -1,0 +1,372 @@
+{
+ "about": "말 → 동작 목록. 위에서부터 처음 맞는 것 하나만 실행. phrases: 들어 있으면 맞음(띄어쓰기 무시), patterns: 정규식(고급). action: 서버에 있는 동작(say=문장 말하기, go=길 안내, checklist=점검표 시작). fixed: 말에서 값을 뽑아 쓰는 명령이라 웹에서 못 바꿈. 대시보드 '명령어' 탭에서 고침.",
+ "commands": [
+  {
+   "id": "stop_all",
+   "name": "모두 멈춤",
+   "action": "stop_all",
+   "phrases": [],
+   "patterns": [
+    "^\\W*(그만|멈춰|스톱|정지|다\\s*꺼)(\\s*(해|해\\s*줘|해요))?\\W*$",
+    "^\\W*(?:stop|enough|that['’]?s\\s+enough)(?:\\s+(?:it|now|please|everything)){0,2}\\W*$"
+   ],
+   "examples": [
+    "그만",
+    "멈춰",
+    "Stop"
+   ]
+  },
+  {
+   "id": "memo_start",
+   "name": "음성 메모 시작",
+   "action": "memo_start",
+   "phrases": [],
+   "patterns": [
+    "^\\W*(?:특이\\s*사항\\s*(?:을|를)?\\s*|음성\\s*)?(?:기록|메모)\\s*(?:좀\\s*)?(?:시작(?:\\s*해\\s*(?:줘|주세요)?|할게요?)?|해\\s*(?:줘요?|주세요|줄래)|할게요?|남겨\\s*(?:줘|주세요)?)(?=\\W|$)"
+   ],
+   "examples": [
+    "기록해줘",
+    "메모해줘",
+    "특이사항 기록해줘",
+    "기록 시작"
+   ]
+  },
+  {
+   "id": "memo_end",
+   "name": "음성 메모 끝내기",
+   "action": "memo_end",
+   "phrases": [],
+   "patterns": [
+    "(?:기록|메모)\\s*(?:을|를|은)?\\s*(?:종료|끝|그만)\\s*(?:해\\s*(?:줘|주세요)?|할게요?|낼게요?|이야|이에요|입니다)?\\W*$"
+   ],
+   "examples": [
+    "기록 종료",
+    "기록 끝",
+    "메모 종료해줘"
+   ]
+  },
+  {
+   "id": "listen_off",
+   "name": "항상 듣기 끄기",
+   "action": "listen_off",
+   "phrases": [],
+   "patterns": [
+    "(항상\\s*)?듣기\\s*(꺼|끄|그만|멈춰)|그만\\s*들어",
+    "\\bstop\\s+listening\\b"
+   ],
+   "examples": [
+    "듣기 꺼",
+    "Stop listening"
+   ]
+  },
+  {
+   "id": "card_off",
+   "name": "점검표 닫기",
+   "action": "card_off",
+   "phrases": [],
+   "patterns": [
+    "(점검\\s*표|[재제]산\\s*(?:표|번호)|체크\\s*리스트|카드|(?:PC\\s*|피씨\\s*|재산\\s*)?정보\\s*(?:창)?)\\s*(?:좀|이제|는|도|을|를)?\\s*(꺼|끄|닫|숨겨|치워|없애|내려|안\\s*봐)",
+    "\\b(?:close|hide|turn\\s+off|dismiss)\\b.{0,15}\\b(?:check\\s*list|card)\\b"
+   ],
+   "examples": [
+    "점검표 꺼",
+    "점검표 닫아",
+    "Close the checklist",
+    "정보창 닫아",
+    "PC 정보 꺼",
+    "PC 재산표 내려줘"
+   ]
+  },
+  {
+   "id": "qr_align",
+   "name": "위치 맞추기 (위치 QR)",
+   "action": "qr_align",
+   "phrases": [],
+   "patterns": [
+    "위치\\s*(?:좀\\s*)?(?:다시\\s*)?(?:맞춰|맞추|보정|교정|잡아)",
+    "(?:위치\\s*)?(?:QR|큐알)\\s*(?:로|으로)\\s*(?:위치\\s*)?(?:좀\\s*)?(?:맞춰|맞추|보정)",
+    "\\b(?:re)?(?:align|calibrate)\\b|\\bfix\\s+(?:my\\s+)?(?:position|location)\\b"
+   ],
+   "examples": [
+    "위치 맞춰줘",
+    "위치 보정해",
+    "QR로 위치 맞춰",
+    "Align"
+   ]
+  },
+  {
+   "id": "here_is",
+   "name": "여기가 어디인지 알려주기",
+   "action": "here_is",
+   "phrases": [],
+   "patterns": [
+    "(?:여기|지금|나|저|우리)\\s*(?:는|가)?\\s*(?:지금\\s*)?(?:30[17]\\s*호|(?:3\\s*층\\s*)?복도)\\s*(?:야|이야|예요|에요|입니다|인데|라고|에\\s*있)",
+    "(?:30[17]\\s*호|복도)\\s*(?:에|로|으로)?\\s*(?:있어|있는데|있다고|들어왔|나왔|왔어|왔는데)",
+    "\\b(?:i'?m|i am|we'?re)\\s+(?:now\\s+)?in\\s+(?:the\\s+)?(?:corridor|hallway|room\\s*30[17])\\b"
+   ],
+   "examples": [
+    "여기 복도야",
+    "나 지금 307호에 있어",
+    "301호 들어왔어",
+    "I'm in the corridor"
+   ]
+  },
+  {
+   "id": "where_am_i",
+   "name": "내 위치",
+   "action": "where_am_i",
+   "phrases": [],
+   "patterns": [
+    "(?:내|나의|현재|지금)\\s*위치|^\\W*(?:나|저|여기)\\s*(?:지금\\s*)?(?:가|는)?\\s*어디",
+    "\\bwhere\\s+am\\s+i\\b|\\bmy\\s+(?:location|position)\\b"
+   ],
+   "examples": [
+    "내 위치 어디야",
+    "나 지금 어디야",
+    "Where am I?"
+   ]
+  },
+  {
+   "id": "lang_en",
+   "name": "영어로 바꾸기",
+   "action": "lang",
+   "arg": "en",
+   "phrases": [
+    "영어로 바꿔",
+    "영어로 해",
+    "영어로 말해",
+    "영어 모드"
+   ],
+   "patterns": [
+    "^\\W*(?:(?:speak|switch\\s+to|change\\s+to|in)\\s+)?(?:english|잉글리시)(?:\\W+(?:please|mode))?\\W*$"
+   ],
+   "examples": [
+    "영어로 바꿔줘",
+    "English, please"
+   ]
+  },
+  {
+   "id": "lang_ko",
+   "name": "한국어로 바꾸기",
+   "action": "lang",
+   "arg": "ko",
+   "phrases": [
+    "한국어로 바꿔",
+    "한국어로 해",
+    "한국말로 해",
+    "한국어 모드"
+   ],
+   "patterns": [
+    "^\\W*(?:(?:speak|switch\\s+to|change\\s+to|in)\\s+)?korean(?:\\W+(?:please|mode))?\\W*$"
+   ],
+   "examples": [
+    "한국어로 바꿔줘",
+    "Korean, please"
+   ]
+  },
+  {
+   "id": "checklist_start",
+   "name": "점검표 시작 (지금 방)",
+   "action": "checklist",
+   "arg": "",
+   "phrases": [],
+   "patterns": [
+    "체크\\s*리스트|점검\\s*표|안전\\s*점검|시설\\s*점검|교육장\\s*점검|마감\\s*(?:점검|체크)|퇴근\\s*(?:전\\s*)?(?:점검|체크)|문단속\\s*(?:시작|하자|할게|해|볼게|체크)|점검\\s*표\\s*시작",
+    "\\bcheck\\s*list\\b|\\b(?:start|begin|open|run|do)\\b.{0,20}\\b(?:inspection|closing\\s+check)\\b"
+   ],
+   "examples": [
+    "점검표 시작",
+    "마감 점검 시작",
+    "Start the checklist"
+   ]
+  },
+  {
+   "id": "read_tag",
+   "name": "재산표 읽기",
+   "action": "read_tag",
+   "phrases": [],
+   "patterns": [
+    "(재산\\s*(표|번호)|태그|라벨|스티커).*(읽|찍|봐|확인|스캔)",
+    "\\b(?:read|scan)\\b.{0,15}\\b(?:tag|label|sticker)\\b"
+   ],
+   "examples": [
+    "재산표 읽어줘",
+    "Read the asset tag"
+   ]
+  },
+  {
+   "id": "nav_save",
+   "name": "여기를 장소로 저장",
+   "action": "nav_save",
+   "phrases": [],
+   "patterns": [
+    "(여기|이\\s*곳|지금\\s*(위치|자리)|현재\\s*위치)\\s*(?:를|을)?\\s*(.+?)\\s*(?:으로|로)\\s*(저장|기억)"
+   ],
+   "examples": [
+    "여기를 계단실 1로 저장"
+   ],
+   "fixed": true
+  },
+  {
+   "id": "nav_stop",
+   "name": "길 안내 끄기",
+   "action": "nav_stop",
+   "phrases": [],
+   "patterns": [
+    "안내\\s*(?:좀|이제|는)?\\s*(꺼|끄|끝|그만|종료|멈춰|취소)|화살표\\s*(꺼|끄|지워|없애)",
+    "\\b(?:stop|end|cancel|turn\\s+off)\\b.{0,15}\\b(?:guidance|guiding|navigation|navigating|arrows?|directions)\\b"
+   ],
+   "examples": [
+    "안내 꺼",
+    "Stop guidance"
+   ]
+  },
+  {
+   "id": "nav_exit",
+   "name": "비상구 안내",
+   "action": "nav_exit",
+   "phrases": [],
+   "patterns": [
+    "비상구|대피|탈출|피난|나가는\\s*길|출구",
+    "\\b(?:emergency\\s+exit|fire\\s+exit|exit|evacuat\\w*|way\\s+out|get\\s+out\\s+of\\s+here)\\b"
+   ],
+   "examples": [
+    "비상구 어디야",
+    "Where is the emergency exit?"
+   ]
+  },
+  {
+   "id": "nav_places",
+   "name": "갈 수 있는 곳",
+   "action": "nav_places",
+   "phrases": [],
+   "patterns": [
+    "어디\\s*(로|에)?\\s*갈\\s*수|갈\\s*수\\s*있는\\s*(곳|데|장소)",
+    "\\bwhere\\s+can\\s+(?:i|we)\\s+go\\b"
+   ],
+   "examples": [
+    "어디 갈 수 있어",
+    "Where can I go?"
+   ]
+  },
+  {
+   "id": "relocate_here",
+   "name": "PC 자리를 여기로",
+   "action": "relocate_here",
+   "phrases": [],
+   "patterns": [
+    "(여기|이\\s*자리)\\s*로?\\s*(바꿔|옮겨|등록|변경)",
+    "\\b(?:move|change|register|set)\\s+(?:it|this)\\b.{0,10}\\bhere\\b"
+   ],
+   "examples": [
+    "여기로 바꿔",
+    "Move it here"
+   ]
+  },
+  {
+   "id": "accept",
+   "name": "네 (확인)",
+   "action": "accept",
+   "phrases": [],
+   "patterns": [
+    "^(?=.*\\w)[\\s.,!]*(응|네|예|그래|좋아요?|ㅇㅇ|확인)?[\\s.,!]*(바꿔\\s*(줘|요|주세요)?|해\\s*(줘|주세요)|좋아요?)?[\\s.,!]*$",
+    "^\\W*(?:yes|yeah|yep|sure|okay|ok|go\\s+ahead|do\\s+it)(?:\\W+(?:please|do\\s+it|change\\s+it|go\\s+ahead))?\\W*$"
+   ],
+   "examples": [
+    "네",
+    "바꿔줘",
+    "Yes"
+   ]
+  },
+  {
+   "id": "cancel",
+   "name": "취소",
+   "action": "cancel",
+   "phrases": [],
+   "patterns": [
+    "^\\s*(취소|아니|아냐|됐어|ㄴㄴ)",
+    "^\\W*(?:cancel|no|nope|never\\s*mind)(?:\\W+(?:thanks|thank\\s+you|it|that))?\\W*$"
+   ],
+   "examples": [
+    "취소",
+    "아니",
+    "Cancel"
+   ]
+  },
+  {
+   "id": "show_home",
+   "name": "원래 자리 보기",
+   "action": "show_home",
+   "phrases": [],
+   "patterns": [
+    "원래\\s*(자리|어디\\s*에?\\s*있)|어디\\s*에?\\s*(있어야|가야|둬야)",
+    "\\b(?:original|registered)\\s+(?:seat|place|spot|position)\\b|\\bwhere\\s+(?:does|should)\\s+(?:it|this)\\b.{0,12}\\b(?:go|belong|be)\\b"
+   ],
+   "examples": [
+    "이거 원래 자리 어디야",
+    "이 컴퓨터 원래 어디 있던 거야",
+    "Where does this belong?"
+   ]
+  },
+  {
+   "id": "look",
+   "name": "이거 확인 (위치+비전+재산표)",
+   "action": "look",
+   "phrases": [],
+   "patterns": [
+    "(이거|이\\s*PC|이\\s*모니터|이\\s*화면|이\\s*컴퓨터)\\s*(좀\\s*)?(확인|체크|봐\\s*줘|살펴)",
+    "(모니터|화면)\\s*(좀\\s*)?(확인|체크)\\s*(해|좀)",
+    "\\b(?:check|inspect|look\\s+at)\\s+(?:this|that)(?:\\s+(?:one|pc|monitor|screen|computer))?\\W*$|\\b(?:check|inspect)\\s+the\\s+(?:monitor|screen)\\b"
+   ],
+   "examples": [
+    "이거 확인해줘",
+    "이 모니터 체크해줘",
+    "화면 확인해 줘",
+    "Check this"
+   ]
+  },
+  {
+   "id": "info",
+   "name": "이 PC 정보",
+   "action": "info",
+   "phrases": [],
+   "patterns": [
+    "(이거|이\\s*(PC|장비|기기)|얘|이건).*(뭐|뭔|무슨|정보|누구)",
+    "\\bwhat(?:['’]?s|\\s+is)\\s+this\\b|\\btell\\s+me\\s+about\\s+this\\b"
+   ],
+   "examples": [
+    "이거 뭐야",
+    "이 장비 뭔지 알려줘",
+    "What is this?"
+   ]
+  },
+  {
+   "id": "nav_pc",
+   "name": "PC 찾아가기",
+   "action": "nav_pc",
+   "phrases": [],
+   "patterns": [
+    "(?:(\\d+)\\s*(?:번|분)?\\s*(?:PC|피씨|피시|컴퓨터|자리)|(?:PC|피씨|피시|컴퓨터)\\s*(\\d+)\\s*(?:번|분)?)\\s*(?:은|는|이|가|을|를|로|으로|쪽|쪽으로)?\\s*(?:어디|찾|위치|가는|안내|데려)"
+   ],
+   "examples": [
+    "5번 PC 어디야",
+    "Where is PC 12?"
+   ],
+   "fixed": true
+  },
+  {
+   "id": "nav_go",
+   "name": "장소로 길 안내",
+   "action": "nav_go",
+   "phrases": [],
+   "patterns": [
+    "(가는\\s*(길|법)|어떻게\\s*가|가고\\s*싶|가자|가\\s*줘|가\\s*주세요|데려|길\\s*(알려|안내)|안내\\s*해|찾아\\s*가)"
+   ],
+   "examples": [
+    "301호 가는 길 알려줘",
+    "Take me to room 301"
+   ],
+   "fixed": true
+  }
+ ]
+}

@@ -1,0 +1,1446 @@
+{
+    "room": "LAB",
+    "layout": {
+        "path": "aisle",
+        "aisles": [
+            -3.8,
+            -0.5,
+            3.3
+        ],
+        "seatOffsetZ": -0.8,
+        "size": {
+            "x": 8.2,
+            "y": 2.8,
+            "z": 10.5
+        }
+    },
+    "refs": [
+        {
+            "id": "A",
+            "name": "칠판 왼쪽 아래 모서리",
+            "position": {
+                "x": -2.0,
+                "y": 0.9,
+                "z": 0.0
+            }
+        },
+        {
+            "id": "B",
+            "name": "뒷문 문틀 앞쪽 모서리",
+            "position": {
+                "x": 4.1,
+                "y": 1.0,
+                "z": -8.8
+            }
+        }
+    ],
+    "objects": [
+        {
+            "id": "LAB-WALL-001",
+            "type": "WALL",
+            "group": "Room",
+            "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.025
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 8.2,
+                "y": 2.8,
+                "z": 0.05
+            }
+        },
+        {
+            "id": "LAB-WALL-002",
+            "type": "WALL",
+            "group": "Room",
+            "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -10.525
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 8.2,
+                "y": 2.8,
+                "z": 0.05
+            }
+        },
+        {
+            "id": "LAB-WALL-003",
+            "type": "WALL",
+            "group": "Room",
+            "position": {
+                "x": -4.125,
+                "y": 0.0,
+                "z": -5.25
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.05,
+                "y": 2.8,
+                "z": 10.5
+            }
+        },
+        {
+            "id": "LAB-WALL-004",
+            "type": "WALL",
+            "group": "Room",
+            "position": {
+                "x": 4.125,
+                "y": 0.0,
+                "z": -5.25
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.05,
+                "y": 2.8,
+                "z": 10.5
+            }
+        },
+        {
+            "id": "LAB-BOARD-001",
+            "type": "BOARD",
+            "group": "Boards",
+            "position": {
+                "x": 0.0,
+                "y": 0.9,
+                "z": -0.01
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 4.0,
+                "y": 1.2,
+                "z": 0.02
+            }
+        },
+        {
+            "id": "LAB-DOOR-001",
+            "type": "DOOR",
+            "group": "Doors",
+            "position": {
+                "x": 4.1,
+                "y": 0.0,
+                "z": -1.05
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.06,
+                "y": 2.1,
+                "z": 0.9
+            }
+        },
+        {
+            "id": "LAB-DOOR-002",
+            "type": "DOOR",
+            "group": "Doors",
+            "position": {
+                "x": 4.1,
+                "y": 0.0,
+                "z": -9.25
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.06,
+                "y": 2.1,
+                "z": 0.9
+            }
+        },
+        {
+            "id": "LAB-DESK-001",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -3.175,
+                "y": 0.0,
+                "z": -2.9
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-001",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -3.175,
+                "y": 0.81,
+                "z": -2.725
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "왼쪽",
+                "row": 1,
+                "seat": 1
+            }
+        },
+        {
+            "id": "LAB-DESK-002",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -2.525,
+                "y": 0.0,
+                "z": -2.9
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-002",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -2.525,
+                "y": 0.81,
+                "z": -2.725
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "왼쪽",
+                "row": 1,
+                "seat": 2
+            }
+        },
+        {
+            "id": "LAB-DESK-003",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -1.875,
+                "y": 0.0,
+                "z": -2.9
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-003",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -1.875,
+                "y": 0.81,
+                "z": -2.725
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "왼쪽",
+                "row": 1,
+                "seat": 3
+            }
+        },
+        {
+            "id": "LAB-DESK-004",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 0.875,
+                "y": 0.0,
+                "z": -2.9
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-004",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 0.875,
+                "y": 0.81,
+                "z": -2.725
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "오른쪽",
+                "row": 1,
+                "seat": 1
+            }
+        },
+        {
+            "id": "LAB-DESK-005",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 1.525,
+                "y": 0.0,
+                "z": -2.9
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-005",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 1.525,
+                "y": 0.81,
+                "z": -2.725
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "오른쪽",
+                "row": 1,
+                "seat": 2
+            }
+        },
+        {
+            "id": "LAB-DESK-006",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 2.175,
+                "y": 0.0,
+                "z": -2.9
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-006",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 2.175,
+                "y": 0.81,
+                "z": -2.725
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "오른쪽",
+                "row": 1,
+                "seat": 3
+            }
+        },
+        {
+            "id": "LAB-DESK-007",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -3.175,
+                "y": 0.0,
+                "z": -4.1
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-007",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -3.175,
+                "y": 0.81,
+                "z": -3.925
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "왼쪽",
+                "row": 2,
+                "seat": 1
+            }
+        },
+        {
+            "id": "LAB-DESK-008",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -2.525,
+                "y": 0.0,
+                "z": -4.1
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-008",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -2.525,
+                "y": 0.81,
+                "z": -3.925
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "왼쪽",
+                "row": 2,
+                "seat": 2
+            }
+        },
+        {
+            "id": "LAB-DESK-009",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -1.875,
+                "y": 0.0,
+                "z": -4.1
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-009",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -1.875,
+                "y": 0.81,
+                "z": -3.925
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "왼쪽",
+                "row": 2,
+                "seat": 3
+            }
+        },
+        {
+            "id": "LAB-DESK-010",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 0.875,
+                "y": 0.0,
+                "z": -4.1
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-010",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 0.875,
+                "y": 0.81,
+                "z": -3.925
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "오른쪽",
+                "row": 2,
+                "seat": 1
+            }
+        },
+        {
+            "id": "LAB-DESK-011",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 1.525,
+                "y": 0.0,
+                "z": -4.1
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-011",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 1.525,
+                "y": 0.81,
+                "z": -3.925
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "오른쪽",
+                "row": 2,
+                "seat": 2
+            }
+        },
+        {
+            "id": "LAB-DESK-012",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 2.175,
+                "y": 0.0,
+                "z": -4.1
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-012",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 2.175,
+                "y": 0.81,
+                "z": -3.925
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "오른쪽",
+                "row": 2,
+                "seat": 3
+            }
+        },
+        {
+            "id": "LAB-DESK-013",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -3.175,
+                "y": 0.0,
+                "z": -5.3
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-013",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -3.175,
+                "y": 0.81,
+                "z": -5.125
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "왼쪽",
+                "row": 3,
+                "seat": 1
+            }
+        },
+        {
+            "id": "LAB-DESK-014",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -2.525,
+                "y": 0.0,
+                "z": -5.3
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-014",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -2.525,
+                "y": 0.81,
+                "z": -5.125
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "왼쪽",
+                "row": 3,
+                "seat": 2
+            }
+        },
+        {
+            "id": "LAB-DESK-015",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -1.875,
+                "y": 0.0,
+                "z": -5.3
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-015",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -1.875,
+                "y": 0.81,
+                "z": -5.125
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "왼쪽",
+                "row": 3,
+                "seat": 3
+            }
+        },
+        {
+            "id": "LAB-DESK-016",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 0.875,
+                "y": 0.0,
+                "z": -5.3
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-016",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 0.875,
+                "y": 0.81,
+                "z": -5.125
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "오른쪽",
+                "row": 3,
+                "seat": 1
+            }
+        },
+        {
+            "id": "LAB-DESK-017",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 1.525,
+                "y": 0.0,
+                "z": -5.3
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-017",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 1.525,
+                "y": 0.81,
+                "z": -5.125
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "오른쪽",
+                "row": 3,
+                "seat": 2
+            }
+        },
+        {
+            "id": "LAB-DESK-018",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 2.175,
+                "y": 0.0,
+                "z": -5.3
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-018",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 2.175,
+                "y": 0.81,
+                "z": -5.125
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "오른쪽",
+                "row": 3,
+                "seat": 3
+            }
+        },
+        {
+            "id": "LAB-DESK-019",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -3.175,
+                "y": 0.0,
+                "z": -6.5
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-019",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -3.175,
+                "y": 0.81,
+                "z": -6.325
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "왼쪽",
+                "row": 4,
+                "seat": 1
+            }
+        },
+        {
+            "id": "LAB-DESK-020",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -2.525,
+                "y": 0.0,
+                "z": -6.5
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-020",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -2.525,
+                "y": 0.81,
+                "z": -6.325
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "왼쪽",
+                "row": 4,
+                "seat": 2
+            }
+        },
+        {
+            "id": "LAB-DESK-021",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -1.875,
+                "y": 0.0,
+                "z": -6.5
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-021",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -1.875,
+                "y": 0.81,
+                "z": -6.325
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "왼쪽",
+                "row": 4,
+                "seat": 3
+            }
+        },
+        {
+            "id": "LAB-DESK-022",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 0.875,
+                "y": 0.0,
+                "z": -6.5
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-022",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 0.875,
+                "y": 0.81,
+                "z": -6.325
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "오른쪽",
+                "row": 4,
+                "seat": 1
+            }
+        },
+        {
+            "id": "LAB-DESK-023",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 1.525,
+                "y": 0.0,
+                "z": -6.5
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-023",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 1.525,
+                "y": 0.81,
+                "z": -6.325
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "오른쪽",
+                "row": 4,
+                "seat": 2
+            }
+        },
+        {
+            "id": "LAB-DESK-024",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 2.175,
+                "y": 0.0,
+                "z": -6.5
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-024",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 2.175,
+                "y": 0.81,
+                "z": -6.325
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "오른쪽",
+                "row": 4,
+                "seat": 3
+            }
+        },
+        {
+            "id": "LAB-DESK-025",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -3.175,
+                "y": 0.0,
+                "z": -7.7
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-025",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -3.175,
+                "y": 0.81,
+                "z": -7.525
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "왼쪽",
+                "row": 5,
+                "seat": 1
+            }
+        },
+        {
+            "id": "LAB-DESK-026",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -2.525,
+                "y": 0.0,
+                "z": -7.7
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-026",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -2.525,
+                "y": 0.81,
+                "z": -7.525
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "왼쪽",
+                "row": 5,
+                "seat": 2
+            }
+        },
+        {
+            "id": "LAB-DESK-027",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -1.875,
+                "y": 0.0,
+                "z": -7.7
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-027",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -1.875,
+                "y": 0.81,
+                "z": -7.525
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "왼쪽",
+                "row": 5,
+                "seat": 3
+            }
+        },
+        {
+            "id": "LAB-DESK-028",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 0.875,
+                "y": 0.0,
+                "z": -7.7
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-028",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 0.875,
+                "y": 0.81,
+                "z": -7.525
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "오른쪽",
+                "row": 5,
+                "seat": 1
+            }
+        },
+        {
+            "id": "LAB-DESK-029",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 1.525,
+                "y": 0.0,
+                "z": -7.7
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-029",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 1.525,
+                "y": 0.81,
+                "z": -7.525
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "오른쪽",
+                "row": 5,
+                "seat": 2
+            }
+        },
+        {
+            "id": "LAB-DESK-030",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 2.175,
+                "y": 0.0,
+                "z": -7.7
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-030",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 2.175,
+                "y": 0.81,
+                "z": -7.525
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "오른쪽",
+                "row": 5,
+                "seat": 3
+            }
+        },
+        {
+            "id": "LAB-DESK-031",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -3.175,
+                "y": 0.0,
+                "z": -8.9
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-031",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -3.175,
+                "y": 0.81,
+                "z": -8.725
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "왼쪽",
+                "row": 6,
+                "seat": 1
+            }
+        },
+        {
+            "id": "LAB-DESK-032",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -2.525,
+                "y": 0.0,
+                "z": -8.9
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-032",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -2.525,
+                "y": 0.81,
+                "z": -8.725
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "왼쪽",
+                "row": 6,
+                "seat": 2
+            }
+        },
+        {
+            "id": "LAB-DESK-033",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": -1.875,
+                "y": 0.0,
+                "z": -8.9
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-033",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": -1.875,
+                "y": 0.81,
+                "z": -8.725
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "왼쪽",
+                "row": 6,
+                "seat": 3
+            }
+        },
+        {
+            "id": "LAB-DESK-034",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 0.875,
+                "y": 0.0,
+                "z": -8.9
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-034",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 0.875,
+                "y": 0.81,
+                "z": -8.725
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "오른쪽",
+                "row": 6,
+                "seat": 1
+            }
+        },
+        {
+            "id": "LAB-DESK-035",
+            "type": "DESK",
+            "group": "Desks",
+            "position": {
+                "x": 1.525,
+                "y": 0.0,
+                "z": -8.9
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.63,
+                "y": 0.73,
+                "z": 0.6
+            }
+        },
+        {
+            "id": "LAB-PC-035",
+            "type": "PC",
+            "group": "Computers",
+            "position": {
+                "x": 1.525,
+                "y": 0.81,
+                "z": -8.725
+            },
+            "rotationY": 0.0,
+            "size": {
+                "x": 0.54,
+                "y": 0.32,
+                "z": 0.05
+            },
+            "seat": {
+                "block": "오른쪽",
+                "row": 6,
+                "seat": 2
+            }
+        }
+    ]
+}

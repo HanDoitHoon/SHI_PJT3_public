@@ -1,0 +1,32 @@
+* text=auto
+
+# Unity YAML (Force Text serialization)
+*.unity    text merge=unityyamlmerge eol=lf
+*.prefab   text merge=unityyamlmerge eol=lf
+*.asset    text merge=unityyamlmerge eol=lf
+*.mat      text merge=unityyamlmerge eol=lf
+*.meta     text eol=lf
+
+# binaries
+*.fbx   binary
+*.blend binary
+*.png   binary
+*.jpg   binary
+*.wav   binary
+*.ttf   binary
+*.otf   binary
+
+# git hooks run under sh: CRLF would break them on Windows checkouts
+.githooks/* text eol=lf
+*.sh        text eol=lf
+
+# code and text: LF everywhere (Unity, Python and the editors all read it), so no CRLF/LF mix
+*.cs    text eol=lf
+*.py    text eol=lf
+*.json  text eol=lf
+*.md    text eol=lf
+*.txt   text eol=lf
+*.html  text eol=lf
+*.csv   text eol=lf
+# PowerShell scripts stay Windows-style
+*.ps1   text eol=crlf

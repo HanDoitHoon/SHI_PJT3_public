@@ -1,0 +1,134 @@
+{
+    "floor": "3F",
+    "frame": "301",
+    "start": "301",
+    "zones": [
+        {
+            "id": "301",
+            "name": "301호",
+            "scene": "Zone_301",
+            "scenePath": "Assets/Scenes/Zones/Zone_301.unity",
+            "objects": "301.objects.json",
+            "spec": "classroom.spec.json",
+            "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "rotationY": 0.0,
+            "bounds": {
+                "min": {
+                    "x": -4.018,
+                    "y": 0.0,
+                    "z": -10.585
+                },
+                "max": {
+                    "x": 4.018,
+                    "y": 2.6,
+                    "z": 0.0
+                }
+            },
+            "neighbors": [
+                "HALL3"
+            ],
+            "doorways": [
+                {
+                    "door": "301-DOOR-001",
+                    "to": "HALL3",
+                    "toDoor": "HALL3-DOOR-001"
+                },
+                {
+                    "door": "301-DOOR-002",
+                    "to": "HALL3",
+                    "toDoor": "HALL3-DOOR-002"
+                }
+            ]
+        },
+        {
+            "id": "HALL3",
+            "name": "3층 복도",
+            "scene": "Zone_HALL3",
+            "scenePath": "Assets/Scenes/Zones/Zone_HALL3.unity",
+            "objects": "HALL3.objects.json",
+            "spec": "hall3.spec.json",
+            "position": {
+                "x": -5.47,
+                "y": 0.0,
+                "z": 3.2
+            },
+            "rotationY": 0.0,
+            "bounds": {
+                "min": {
+                    "x": -6.72,
+                    "y": 0.0,
+                    "z": -11.0
+                },
+                "max": {
+                    "x": -4.22,
+                    "y": 3.0,
+                    "z": 3.2
+                }
+            },
+            "neighbors": [
+                "301",
+                "307"
+            ],
+            "doorways": [
+                {
+                    "door": "HALL3-DOOR-001",
+                    "to": "301",
+                    "toDoor": "301-DOOR-001"
+                },
+                {
+                    "door": "HALL3-DOOR-002",
+                    "to": "301",
+                    "toDoor": "301-DOOR-002"
+                },
+                {
+                    "door": "HALL3-DOOR-003",
+                    "to": "307",
+                    "toDoor": "307-DOOR-001"
+                }
+            ]
+        },
+        {
+            "id": "307",
+            "name": "307호",
+            "scene": "Zone_307",
+            "scenePath": "Assets/Scenes/Zones/Zone_307.unity",
+            "objects": "307.objects.json",
+            "spec": "room307.spec.json",
+            "position": {
+                "x": -11.82,
+                "y": 0.0,
+                "z": 3.0
+            },
+            "rotationY": 0.0,
+            "bounds": {
+                "min": {
+                    "x": -16.72,
+                    "y": 0.0,
+                    "z": -11.0
+                },
+                "max": {
+                    "x": -6.92,
+                    "y": 3.0,
+                    "z": 3.0
+                }
+            },
+            "neighbors": [
+                "HALL3"
+            ],
+            "doorways": [
+                {
+                    "door": "307-DOOR-001",
+                    "to": "HALL3",
+                    "toDoor": "HALL3-DOOR-003"
+                }
+            ]
+        }
+    ],
+    "doorMatch": 0.6,
+    "unmatchedDoors": [],
+    "estimates": 71
+}

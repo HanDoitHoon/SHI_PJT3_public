@@ -1,0 +1,68 @@
+{
+    "_help": [
+        "실습실 실측 입력. 길이는 전부 cm. \"?숫자\" = 아직 추정값. 재고 나면 따옴표와 ?를 지우고 숫자만 남기기.",
+        "기준 자세: 교실 뒤(창문 벽)에 서서 칠판(펠트 벽, 태극기)을 본다. 왼쪽 = 복도 쪽 초록 벽(앞문·뒷문), 오른쪽 = 흰 벽(스피커, 전자칠판).",
+        "fromLeft = 왼쪽 벽에서 거리, fromFront = 앞벽(칠판 벽)에서 거리, height/bottom = 바닥(또는 책상 윗면)에서 높이.",
+        "만들기: Server> .venv\\Scripts\\python -m tools.build_room ..\\Assets\\Classroom\\Data\\Rooms\\classroom.spec.json   (추정값이 남아 있으면 목록이 뜸, --strict 면 아예 거부)",
+        "체크리스트: Server> .venv\\Scripts\\python -m tools.checklist ..\\Assets\\Classroom\\Data\\Rooms\\classroom.spec.json",
+        "blocks = 책상 세로줄(열). firstRowFromFront = 첫 줄 책상 앞쪽 끝(칠판 쪽)까지. rowPitch = 줄 간격(앞쪽 끝끼리). 마지막 줄까지도 재서 간격 검산하기.",
+        "seatPitch = 한 책상 안 두 모니터 중심 간격. fromLeft(블록) = 왼쪽 벽에서 그 열 책상 왼쪽 끝까지.",
+        "monitor: width/height = 화면(검은 부분)만, bottom = 책상 윗면에서 화면 아래 끝까지, fromDeskFront = 책상 앞쪽 끝에서 화면까지.",
+        "boards: wall = 붙은 벽(front/back/left/right, 기본 front). 앞·뒤 벽은 fromLeft, 옆 벽은 fromFront 로 위치. out = 벽에서 떨어진 거리(이동식 스탠드, 천장 TV). type TV = 천장에 매단 TV.",
+        "windows: boards 와 같은 방식. doors.from = 옆 벽이면 앞벽에서, 앞·뒤 벽이면 왼쪽 벽에서 문 끝까지.",
+        "numbering.seatOrder: 자리 번호표가 한 줄 안에서 오른쪽부터면 rightToLeft, 왼쪽부터면 leftToRight. 줄은 앞에서부터.",
+        "refs: 홀로렌즈로 손끝을 대는 고정점 2개. 서로 대각선으로 멀수록 정확. 움직이지 않는 벽 모서리/문틀, 높이 1 m 정도.",
+        "skip: 빈 자리 [블록 이름, 줄, 자리]. extraSeats: 블록 밖 단독 자리(교탁 PC), 번호는 맨 마지막."
+    ],
+    "_measured": [
+        "2026-12-07 실측 (바닥 타일 60 cm 단위로 셈). 방 가로 13x60+23.5 = 803.5, 세로 16x60+53.5+45 = 1058.5, 높이 260.",
+        "책상 하나 = 모니터 하나, 좌우로 붙어 있음. 책상 폭 95 (좌우), 앞뒤 75: 받은 값은 가로 75 / 세로 95였지만,",
+        "  오른쪽 줄(간격 75, 맨 뒤 → 뒷벽 115)이 방 세로와 맞는 건 앞뒤 75일 때뿐이라 이렇게 둠 (현장 확인).",
+        "왼쪽 (벽에 붙음): 앞벽 → 1줄 앞 4x60+53.5 = 293.5, 1↔2줄 빈 곳 80, 2·3줄 붙음, 3↔4줄 87, 맨 뒤 → 뒷벽 115.",
+        "  4↔5줄 간격은 받지 못함: 뒤에서 거꾸로 셈 (5줄 앞 = 1058.5 - 115 - 75 = 868.5, 4↔5 = 108).",
+        "오른쪽: 오른쪽 벽에서 46 (1줄만 106), 줄 사이 빈 곳 75, 맨 뒤 → 뒷벽 115. 1줄 앞 = 868.5 - 4x(75+75) = 268.5.",
+        "교탁: 오른쪽 벽에서 92, 앞벽에서 104, 교탁 뒤 → 오른쪽 1줄 102 (그래서 교탁 앞뒤 ≈ 62.5).",
+        "앞문 문틀: 앞벽에서 260. 프로젝터 스크린 폭 280."
+    ],
+    "room": "301",
+    "size": { "width": 803.5, "depth": 1058.5, "height": 260 },
+    "refs": [
+        { "id": "A", "name": "앞문 문틀의 칠판 쪽 모서리", "fromLeft": 0, "fromFront": 260, "height": 100 },
+        { "id": "B", "name": "교실 맨 뒤 오른쪽 구석 (창문 벽과 오른쪽 벽이 만나는 모서리)", "fromLeft": 803.5, "fromFront": 1058.5, "height": 100 },
+        { "id": "C", "name": "교실 맨 뒤 왼쪽 구석 (창문 벽과 초록 벽이 만나는 모서리)", "fromLeft": 0, "fromFront": 1058.5, "height": 100 }
+    ],
+    "boards": [
+        { "_what": "프로젝터 스크린 (펠트 벽 가운데)", "fromLeft": "?262", "width": 280, "bottom": "?90", "height": "?170" },
+        { "_what": "화이트보드 (이동식, 태극기 왼쪽)", "fromLeft": "?250", "width": "?120", "bottom": "?90", "height": "?80", "out": "?40" },
+        { "_what": "전자칠판 (이동식, 오른쪽 앞)", "wall": "right", "fromFront": "?60", "width": "?190", "bottom": "?90", "height": "?110", "out": "?40" },
+        { "_what": "천장 TV 왼쪽 앞", "type": "TV", "fromLeft": "?180", "out": "?400", "width": "?120", "bottom": "?200", "height": "?70" },
+        { "_what": "천장 TV 오른쪽 앞", "type": "TV", "fromLeft": "?630", "out": "?400", "width": "?120", "bottom": "?200", "height": "?70" },
+        { "_what": "천장 TV 왼쪽 뒤", "type": "TV", "fromLeft": "?180", "out": "?850", "width": "?120", "bottom": "?200", "height": "?70" },
+        { "_what": "천장 TV 오른쪽 뒤", "type": "TV", "fromLeft": "?630", "out": "?850", "width": "?120", "bottom": "?200", "height": "?70" }
+    ],
+    "windows": [
+        { "_what": "창문 (블라인드, 시계 있는 벽)", "wall": "back", "fromLeft": "?120", "width": "?700", "bottom": "?90", "height": "?160" }
+    ],
+    "doors": [
+        { "_what": "앞문 (카드 리더, 여닫이)", "wall": "left", "from": 260, "width": "?100", "height": "?210" },
+        { "_what": "뒷문 (여닫이 + 미닫이)", "wall": "left", "from": "?880", "width": "?180", "height": "?210" }
+    ],
+    "desk": { "depth": "?75", "height": 70 },
+    "_monitor": "32인치 16:9 화면 = 70.8 x 39.8. 화면 아래 높이·책상 앞에서 거리는 아직 추정.",
+    "monitor": { "width": 70.8, "height": 39.8, "bottom": "?10", "fromDeskFront": "?25" },
+    "_blocks": "줄마다 블록 하나 (왼쪽 3·4·4·3·3, 오른쪽 2·3·3·3·3). 왼쪽은 왼쪽 벽에 붙음, 오른쪽 fromLeft = 803.5 - 오른쪽 벽 거리 - 자리 수 x 95.",
+    "blocks": [
+        { "name": "1줄 왼쪽", "row": 1, "fromLeft": 16.3, "firstRowFromFront": 236.7, "rows": 1, "rowPitch": 0, "seats": 3, "seatPitch": 95 },
+        { "name": "2줄 왼쪽", "row": 2, "fromLeft": 0, "firstRowFromFront": 398.5, "rows": 1, "rowPitch": 0, "seats": 4, "seatPitch": 95 },
+        { "name": "3줄 왼쪽", "row": 3, "fromLeft": 0, "firstRowFromFront": 473.5, "rows": 1, "rowPitch": 0, "seats": 4, "seatPitch": 95 },
+        { "name": "4줄 왼쪽", "row": 4, "fromLeft": 0, "firstRowFromFront": 635.5, "rows": 1, "rowPitch": 0, "seats": 3, "seatPitch": 95 },
+        { "name": "5줄 왼쪽", "row": 5, "fromLeft": 0, "firstRowFromFront": "?818.5", "rows": 1, "rowPitch": 0, "seats": 3, "seatPitch": 95 },
+        { "name": "1줄 오른쪽", "row": 1, "fromLeft": 507.5, "firstRowFromFront": 268.5, "rows": 1, "rowPitch": 0, "seats": 2, "seatPitch": 95 },
+        { "name": "2~5줄 오른쪽", "row": 2, "fromLeft": 472.5, "firstRowFromFront": 418.5, "rows": 4, "rowPitch": 150, "seats": 3, "seatPitch": 95 }
+    ],
+    "numbering": { "seatOrder": "?rightToLeft" },
+    "extraSeats": [
+        { "name": "교탁", "fromLeft": "?641.5", "fromFront": 104, "deskWidth": "?140" }
+    ],
+    "skip": []
+}
