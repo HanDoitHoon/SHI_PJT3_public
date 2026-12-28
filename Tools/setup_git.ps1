@@ -1,4 +1,4 @@
-﻿# HoloClassroom: run once per PC after cloning (CONTRIBUTING.md 0장).
+﻿# HoloClassroom: run once per PC after cloning.
 #     powershell -ExecutionPolicy Bypass -File Tools\setup_git.ps1
 #
 #  1. Unity scene/prefab merge tool (UnityYAMLMerge) for the merge=unityyamlmerge lines in .gitattributes
@@ -46,4 +46,3 @@ Ok "pull = merge, 긴 경로 허용"
 
 $name = git config user.name
 if (-not $name) { Warn "git 이름이 없음: git config --global user.name ""이름""" } else { Ok "커밋 작성자: $name" }
-Write-Host "`n규칙: CONTRIBUTING.md"

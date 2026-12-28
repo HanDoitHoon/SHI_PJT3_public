@@ -1,5 +1,5 @@
 #!/bin/sh
-# HoloClassroom commit check (CONTRIBUTING.md 3장, 2장 ⛔ 규칙). Turned on by Tools/setup_git.ps1.
+# HoloClassroom commit check. Turned on by Tools/setup_git.ps1.
 # Blocks: non-redistributable font, signing key, generated folders, DBs, >50MB files,
 # secrets in added lines, Unity assets without their .meta, Unity version changes.
 
@@ -82,7 +82,7 @@ if git diff --cached --name-only | grep -qx 'ProjectSettings/ProjectVersion.txt'
 fi
 
 if [ "$fail" -ne 0 ]; then
-    printf '\n커밋을 막았어요. 고친 뒤 다시 커밋하세요. 규칙: CONTRIBUTING.md\n'
+    printf '\n커밋을 막았어요. 고친 뒤 다시 커밋하세요.\n'
     printf '빼려면: git restore --staged <파일>\n'
     exit 1
 fi
